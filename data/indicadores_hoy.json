@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-11-28T19:58:44.506186+00:00",
+    "fecha_actualizacion_utc": "2026-11-29T11:58:15.096450+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,9 +52,9 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41426.11,
+      "valor": 41433.0,
       "unidad": "CLP",
-      "var_ww": "▲ 48,18",
+      "var_ww": "▲ 48,19",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
