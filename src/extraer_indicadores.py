@@ -26,6 +26,7 @@ Licencia: Datos Abiertos / Dominio Público
 from datetime import date, datetime, timedelta, timezone
 import io
 import json
+import re
 import logging
 from pathlib import Path
 import sys
@@ -209,6 +210,53 @@ def extraer_fx_oficial_bcentral() -> Dict[str, float]:
     return fx
 
 
+def extraer_desempleo_online_ine() -> Optional[Dict[str, Any]]:
+    """
+    Extrae la tasa de desocupación nacional y el trimestre móvil oficial
+    directamente desde el portal del Instituto Nacional de Estadísticas (INE).
+    """
+    url = FUENTES_OFICIALES["ine_desempleo"]["url"]
+    logger.info("🌐 Conectando con INE oficial para Tasa de Desocupación en vivo...")
+    try:
+        r = requests.get(url, headers=CABECERAS_WEB, timeout=12)
+        if r.status_code == 200:
+            m = re.search(r"Tasa de desocupaci[oó]n nacional.*?class=['\"]cifraV3['\"]>([0-9\.,]+)%.*?class=['\"]periodoCifraV3['\"]>(.*?)</p>", r.text, re.DOTALL | re.IGNORECASE)
+            if m:
+                tasa = float(m.group(1).replace('.', '').replace(',', '.'))
+                periodo_raw = re.sub(r'<[^>]+>', ' ', m.group(2))
+                periodo_limpio = ' '.join(periodo_raw.split())
+                trimestre = re.sub(r'^trimestre\s*m[oó]vil\s*', '', periodo_limpio, flags=re.IGNORECASE).strip()
+                logger.info(f"✔ Desempleo extraído en vivo desde INE: {tasa}% (Trimestre: {trimestre})")
+                return {"valor": tasa, "trimestre_movil": trimestre}
+    except Exception as e:
+        logger.warning(f"⚠️ Error al consultar desempleo en vivo del INE: {e} (usando respaldo base)")
+    return None
+
+
+def extraer_ipc_online_ine() -> Optional[Dict[str, Any]]:
+    """
+    Extrae la variación mensual del IPC oficial y el mes de referencia
+    directamente desde el portal del Instituto Nacional de Estadísticas (INE).
+    """
+    url = FUENTES_OFICIALES["ine_ipc"]["url"]
+    logger.info("🌐 Conectando con INE oficial para IPC mensual en vivo...")
+    try:
+        r = requests.get(url, headers=CABECERAS_WEB, timeout=12)
+        if r.status_code == 200:
+            m = re.search(r"[IÍ]ndice de Precios al Consumidor.*?class=['\"]cifraV3['\"]>([0-9\.,]+)%.*?class=['\"]periodoCifraV3['\"]>(.*?)</p>", r.text, re.DOTALL | re.IGNORECASE)
+            if m:
+                ipc_var = float(m.group(1).replace('.', '').replace(',', '.'))
+                periodo_raw = re.sub(r'<[^>]+>', ' ', m.group(2))
+                periodo_limpio = ' '.join(periodo_raw.split())
+                m_mes = re.search(r'variaci[oó]n\s*mensual\s*([a-zA-ZáéíóúÁÉÍÓÚ]+)\s*([0-9]{4})', periodo_limpio, re.IGNORECASE)
+                mes_ref = f"{m_mes.group(1).capitalize()} {m_mes.group(2)}" if m_mes else periodo_limpio
+                logger.info(f"✔ IPC extraído en vivo desde INE: {ipc_var}% (Mes: {mes_ref})")
+                return {"valor_mensual": ipc_var, "mes_referencia": mes_ref}
+    except Exception as e:
+        logger.warning(f"⚠️ Error al consultar IPC en vivo del INE: {e} (usando respaldo base)")
+    return None
+
+
 # ==============================================================================
 # 2. EXTRACTORES DE MERCADOS Y SERIES GLOBALES
 # ==============================================================================
@@ -280,6 +328,41 @@ def ejecutar_pipeline_multivariable():
     archivo_base = ruta_data / "indicadores_oficiales_base.json"
     with open(archivo_base, "r", encoding="utf-8") as f:
         base_periodica = json.load(f)
+
+    # Consultar actualizaciones oficiales en vivo del INE (Desempleo e IPC)
+    desempleo_online = extraer_desempleo_online_ine()
+    if desempleo_online:
+        t_online = desempleo_online["trimestre_movil"].title()
+        v_online = desempleo_online["valor"]
+        des_base = base_periodica.get("desempleo", {})
+        if des_base.get("trimestre_movil") != t_online or des_base.get("valor_actual") != v_online:
+            logger.info(f"🔄 INE publicó nuevo Desempleo: {v_online}% ({t_online}). Sincronizando base...")
+            des_base["valor_actual"] = v_online
+            des_base["trimestre_movil"] = t_online
+            des_base["fecha_publicacion"] = fecha_hoy
+            base_periodica["desempleo"] = des_base
+            try:
+                with open(archivo_base, "w", encoding="utf-8") as f_b:
+                    json.dump(base_periodica, f_b, ensure_ascii=False, indent=2)
+            except Exception as e_b:
+                logger.warning(f"No se pudo guardar actualización en base: {e_b}")
+
+    ipc_online = extraer_ipc_online_ine()
+    if ipc_online:
+        m_online = ipc_online["mes_referencia"]
+        v_ipc_online = ipc_online["valor_mensual"]
+        ipc_base = base_periodica.get("ipc", {})
+        if ipc_base.get("mes_referencia") != m_online or ipc_base.get("variacion_mensual_pct") != v_ipc_online:
+            logger.info(f"🔄 INE publicó nuevo IPC: {v_ipc_online}% ({m_online}). Sincronizando base...")
+            ipc_base["variacion_mensual_pct"] = v_ipc_online
+            ipc_base["mes_referencia"] = m_online
+            ipc_base["fecha_publicacion"] = fecha_hoy
+            base_periodica["ipc"] = ipc_base
+            try:
+                with open(archivo_base, "w", encoding="utf-8") as f_b:
+                    json.dump(base_periodica, f_b, ensure_ascii=False, indent=2)
+            except Exception as e_b:
+                logger.warning(f"No se pudo guardar actualización en base: {e_b}")
 
     # Consultar tipos de cambio y paridades oficiales en vivo desde el Banco Central
     fx_bcch_online = extraer_fx_oficial_bcentral()
