@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-11-30T13:43:25.119445+00:00",
+    "fecha_actualizacion_utc": "2026-11-30T16:34:22.737539+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -116,7 +116,7 @@
     },
     "ipc_mensual": {
       "nombre": "IPC Mensual",
-      "valor": 0.4,
+      "valor": 0.5,
       "unidad": "%",
       "var_ww": "INE Oficial",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
@@ -124,7 +124,7 @@
     },
     "desempleo": {
       "nombre": "Tasa de Desocupación",
-      "valor": 9.6,
+      "valor": 10.0,
       "unidad": "%",
       "var_ww": "ENE - INE",
       "fuente": "Instituto Nacional de Estadísticas (INE)",

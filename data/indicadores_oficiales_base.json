@@ -198,14 +198,14 @@
   },
   "ipc": {
     "nombre": "Índice de Precios al Consumidor (IPC)",
-    "variacion_mensual_pct": 0.4,
-    "variacion_anual_pct": 4.1,
-    "acumulado_ano_pct": 4.0,
-    "mes_referencia": "Septiembre 2026",
-    "fecha_publicacion": "2026-10-08",
+    "variacion_mensual_pct": 0.5,
+    "variacion_anual_pct": 4.5,
+    "acumulado_ano_pct": 4.5,
+    "mes_referencia": "Octubre 2026",
+    "fecha_publicacion": "2026-11-08",
     "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
     "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
-    "documento_oficial": "Boletín Estadístico Mensual IPC Septiembre 2026",
+    "documento_oficial": "Boletín Estadístico Mensual IPC Octubre 2026",
     "serie_historica_10y": [
       {
         "fecha": "2016-01-31",
@@ -722,19 +722,23 @@
       {
         "fecha": "2026-09-30",
         "valor": 0.4
+      },
+      {
+        "fecha": "2026-10-31",
+        "valor": 0.5
       }
     ]
   },
   "desempleo": {
     "nombre": "Tasa de Desocupación Nacional",
-    "valor_actual": 9.6,
+    "valor_actual": 10.0,
     "unidad": "%",
-    "trimestre_movil": "Junio - Agosto 2026",
-    "fecha_publicacion": "2026-09-30",
-    "variacion_12_meses_pp": 1.0,
+    "trimestre_movil": "Agosto - Octubre 2026",
+    "fecha_publicacion": "2026-11-27",
+    "variacion_12_meses_pp": 1.6,
     "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
     "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/mercado-laboral/ocupacion-y-desocupacion",
-    "documento_oficial": "Encuesta Nacional de Empleo (ENE)",
+    "documento_oficial": "Encuesta Nacional de Empleo (ENE) - Boletín Trimestre Agosto - Octubre 2026",
     "serie_historica_10y": [
       {
         "fecha": "2016-01-31",
@@ -1247,18 +1251,26 @@
       {
         "fecha": "2026-08-31",
         "valor": 9.6
+      },
+      {
+        "fecha": "2026-09-30",
+        "valor": 9.8
+      },
+      {
+        "fecha": "2026-10-31",
+        "valor": 10.0
       }
     ]
   },
   "imacec": {
     "nombre": "Índice Mensual de Actividad Económica (IMACEC)",
-    "valor_actual": -1.0,
+    "valor_actual": 0.2,
     "unidad": "%",
-    "mes_referencia": "Agosto 2026",
-    "fecha_publicacion": "2026-10-01",
+    "mes_referencia": "Septiembre 2026",
+    "fecha_publicacion": "2026-11-02",
     "fuente_oficial": "Banco Central de Chile",
     "url_fuente": "https://www.bcentral.cl/areas/estadisticas/imacec",
-    "documento_oficial": "Base de Datos Estadísticos (BDE) - IMACEC Variación Anual",
+    "documento_oficial": "Base de Datos Estadísticos (BDE) - IMACEC Septiembre 2026",
     "serie_historica_10y": [
       {
         "fecha": "2016-01-31",
@@ -1771,6 +1783,10 @@
       {
         "fecha": "2026-08-31",
         "valor": -1.0
+      },
+      {
+        "fecha": "2026-09-30",
+        "valor": 0.2
       }
     ]
   },
