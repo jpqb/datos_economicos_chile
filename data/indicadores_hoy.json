@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-01T01:57:45.268725+00:00",
+    "fecha_actualizacion_utc": "2026-12-01T21:08:01.203826+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -60,17 +60,17 @@
     },
     "dolar": {
       "nombre": "Dólar Observado",
-      "valor": 1033.62,
+      "valor": 1034.97,
       "unidad": "CLP",
-      "var_ww": "▲ 15,96",
+      "var_ww": "▲ 17,31",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "euro": {
       "nombre": "Euro Observado",
-      "valor": 1130.63,
+      "valor": 1125.21,
       "unidad": "CLP",
-      "var_ww": "▲ 22,79",
+      "var_ww": "▲ 17,37",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
