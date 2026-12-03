@@ -15960,6 +15960,10 @@
       {
         "fecha": "2026-12-02",
         "valor": 41453.67
+      },
+      {
+        "fecha": "2026-12-03",
+        "valor": 41460.56
       }
     ]
   },
@@ -26844,6 +26848,10 @@
       {
         "fecha": "2026-12-02",
         "valor": 1031.93
+      },
+      {
+        "fecha": "2026-12-03",
+        "valor": 1031.93
       }
     ]
   },
@@ -26853,10 +26861,6 @@
     "fuente_oficial": "Banco Central de Chile (BDE)",
     "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
     "serie": [
-      {
-        "fecha": "2016-12-02",
-        "valor": 704.59
-      },
       {
         "fecha": "2016-12-05",
         "valor": 704.2
@@ -37308,6 +37312,10 @@
       {
         "fecha": "2026-12-02",
         "valor": 1120.57
+      },
+      {
+        "fecha": "2026-12-03",
+        "valor": 1120.57
       }
     ]
   },
@@ -37317,10 +37325,6 @@
     "fuente_oficial": "Banco Central de Chile (BDE)",
     "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
     "serie": [
-      {
-        "fecha": "2016-12-02",
-        "valor": 98.08
-      },
       {
         "fecha": "2016-12-05",
         "valor": 97.62
@@ -46179,6 +46183,10 @@
       },
       {
         "fecha": "2026-12-02",
+        "valor": 147.09
+      },
+      {
+        "fecha": "2026-12-03",
         "valor": 147.09
       }
     ]
@@ -56246,7 +56254,7 @@
         "valor": 5.5
       },
       {
-        "fecha": "2026-12-02",
+        "fecha": "2026-12-03",
         "valor": 6.58
       }
     ]
@@ -66318,8 +66326,8 @@
         "valor": 94.79
       },
       {
-        "fecha": "2026-12-02",
-        "valor": 96.15
+        "fecha": "2026-12-03",
+        "valor": 92.76
       }
     ]
   },
@@ -76386,8 +76394,8 @@
         "valor": 86.41
       },
       {
-        "fecha": "2026-12-02",
-        "valor": 87.48
+        "fecha": "2026-12-03",
+        "valor": 87.17
       }
     ]
   },
