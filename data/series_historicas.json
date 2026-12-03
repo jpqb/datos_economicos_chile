@@ -26851,7 +26851,7 @@
       },
       {
         "fecha": "2026-12-03",
-        "valor": 1031.93
+        "valor": 1024.61
       }
     ]
   },
@@ -37315,7 +37315,7 @@
       },
       {
         "fecha": "2026-12-03",
-        "valor": 1120.57
+        "valor": 1110.57
       }
     ]
   },
@@ -46197,10 +46197,6 @@
     "fuente_oficial": "London Metal Exchange (LME) / Cochilco",
     "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/",
     "serie": [
-      {
-        "fecha": "2016-12-02",
-        "valor": 2.62
-      },
       {
         "fecha": "2016-12-05",
         "valor": 2.69
@@ -56254,6 +56250,10 @@
         "valor": 5.5
       },
       {
+        "fecha": "2026-12-02",
+        "valor": 5.59
+      },
+      {
         "fecha": "2026-12-03",
         "valor": 6.58
       }
@@ -56265,10 +56265,6 @@
     "fuente_oficial": "Federal Reserve Bank of St. Louis (FRED) / EIA",
     "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
     "serie": [
-      {
-        "fecha": "2016-12-02",
-        "valor": 54.46
-      },
       {
         "fecha": "2016-12-05",
         "valor": 54.94
@@ -66326,8 +66322,12 @@
         "valor": 94.79
       },
       {
+        "fecha": "2026-12-02",
+        "valor": 95.33
+      },
+      {
         "fecha": "2026-12-03",
-        "valor": 92.76
+        "valor": 90.4
       }
     ]
   },
@@ -66337,10 +66337,6 @@
     "fuente_oficial": "Federal Reserve Bank of St. Louis (FRED) / EIA",
     "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO",
     "serie": [
-      {
-        "fecha": "2016-12-02",
-        "valor": 51.68
-      },
       {
         "fecha": "2016-12-05",
         "valor": 51.79
@@ -76394,8 +76390,12 @@
         "valor": 86.41
       },
       {
+        "fecha": "2026-12-02",
+        "valor": 86.99
+      },
+      {
         "fecha": "2026-12-03",
-        "valor": 87.17
+        "valor": 84.7
       }
     ]
   },
