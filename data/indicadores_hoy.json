@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-05T20:27:15.851430+00:00",
+    "fecha_actualizacion_utc": "2026-12-06T11:56:57.214308+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,7 +52,7 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41474.35,
+      "valor": 41481.24,
       "unidad": "CLP",
       "var_ww": "▲ 48,24",
       "fuente": "Servicio de Impuestos Internos (SII)",
