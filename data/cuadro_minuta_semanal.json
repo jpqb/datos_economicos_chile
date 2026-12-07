@@ -1,8 +1,8 @@
 {
   "metadatos": {
     "titulo": "Cuadro de Variables Macroeconómicas y Financieras",
-    "fecha_emision": "2026-12-06",
-    "semana_analizada": "2026-11-29 al 2026-12-06",
+    "fecha_emision": "2026-12-07",
+    "semana_analizada": "2026-11-30 al 2026-12-07",
     "proveedor": "Repositorio Oficial de Datos Económicos de Chile (UCEN)",
     "url_proveedor": "https://jpqb.github.io/datos_economicos_chile/",
     "licencia": "Datos Públicos Abiertos"
@@ -18,16 +18,16 @@
     },
     {
       "variable": "Dólar Observado (USD/CLP) ($ CLP)",
-      "cierre_semanal": "1.026,10",
-      "variacion_ww": "▼ 11,81",
+      "cierre_semanal": "1.035,90",
+      "variacion_ww": "▲ 2,28",
       "fuente_oficial": "Banco Central de Chile",
       "url_fuente_oficial": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
       "lectura_analitica": "Cotización del tipo de cambio influenciada por presiones externas y diferenciales de tasas."
     },
     {
       "variable": "Euro Observado (EUR/CLP) ($ CLP)",
-      "cierre_semanal": "1.103,49",
-      "variacion_ww": "▬ Estable",
+      "cierre_semanal": "1.122,32",
+      "variacion_ww": "▼ 8,31",
       "fuente_oficial": "Banco Central de Chile (BDE)",
       "url_fuente_oficial": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
       "lectura_analitica": "Paridad cambiaria oficial fijada por el Banco Central a partir del arbitraje EUR/USD en mercados globales."
@@ -42,8 +42,8 @@
     },
     {
       "variable": "Unidad de Fomento (UF) ($ CLP)",
-      "cierre_semanal": "41.481,24",
-      "variacion_ww": "▲ 48,24",
+      "cierre_semanal": "41.488,14",
+      "variacion_ww": "▲ 48,25",
       "fuente_oficial": "Servicio de Impuestos Internos (SII)",
       "url_fuente_oficial": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
       "lectura_analitica": "La UF mantiene su reajuste diario legal conforme a la variación del IPC reportado por el INE."
@@ -74,11 +74,11 @@
     },
     {
       "variable": "Inflación IPC (último registro oficial INE) (Var. % m/m y a/a)",
-      "cierre_semanal": "0,5% m/m; 4,5% a/a",
+      "cierre_semanal": "0,6% m/m; 4,5% a/a",
       "variacion_ww": "▬ Estable",
       "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente_oficial": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
-      "lectura_analitica": "IPC de Octubre 2026 con 0,5% mensual y 4,5% a doce meses."
+      "lectura_analitica": "IPC de Noviembre 2026 con 0,6% mensual y 4,5% a doce meses."
     },
     {
       "variable": "Tasa de Desocupación Nacional (último registro oficial ENE - INE) (%)",
