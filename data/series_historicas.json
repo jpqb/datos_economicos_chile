@@ -15988,6 +15988,10 @@
       {
         "fecha": "2026-12-09",
         "valor": 41501.94
+      },
+      {
+        "fecha": "2026-12-10",
+        "valor": 41509.95
       }
     ]
   },
@@ -26892,6 +26896,10 @@
       {
         "fecha": "2026-12-09",
         "valor": 1028.39
+      },
+      {
+        "fecha": "2026-12-10",
+        "valor": 1028.39
       }
     ]
   },
@@ -26901,10 +26909,6 @@
     "fuente_oficial": "Banco Central de Chile (BDE)",
     "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
     "serie": [
-      {
-        "fecha": "2016-12-09",
-        "valor": 692.27
-      },
       {
         "fecha": "2016-12-12",
         "valor": 678.86
@@ -37364,6 +37368,10 @@
       {
         "fecha": "2026-12-09",
         "valor": 1117.69
+      },
+      {
+        "fecha": "2026-12-10",
+        "valor": 1117.69
       }
     ]
   },
@@ -37373,10 +37381,6 @@
     "fuente_oficial": "Banco Central de Chile (BDE)",
     "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
     "serie": [
-      {
-        "fecha": "2016-12-09",
-        "valor": 95.5
-      },
       {
         "fecha": "2016-12-12",
         "valor": 94.58
@@ -46247,6 +46251,10 @@
       },
       {
         "fecha": "2026-12-09",
+        "valor": 147.09
+      },
+      {
+        "fecha": "2026-12-10",
         "valor": 147.09
       }
     ]
@@ -56315,6 +56323,10 @@
       },
       {
         "fecha": "2026-12-09",
+        "valor": 5.58
+      },
+      {
+        "fecha": "2026-12-10",
         "valor": 6.58
       }
     ]
@@ -66387,7 +66399,11 @@
       },
       {
         "fecha": "2026-12-09",
-        "valor": 88.36
+        "valor": 89.7
+      },
+      {
+        "fecha": "2026-12-10",
+        "valor": 87.49
       }
     ]
   },
@@ -76455,7 +76471,11 @@
       },
       {
         "fecha": "2026-12-09",
-        "valor": 82.46
+        "valor": 82.01
+      },
+      {
+        "fecha": "2026-12-10",
+        "valor": 81.6
       }
     ]
   },
