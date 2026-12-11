@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-10T18:14:59.637587+00:00",
+    "fecha_actualizacion_utc": "2026-12-11T05:51:05.682016+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,25 +52,25 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41509.95,
+      "valor": 41517.96,
       "unidad": "CLP",
-      "var_ww": "▲ 49,39",
+      "var_ww": "▲ 50,51",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
     "dolar": {
       "nombre": "Dólar Observado",
-      "valor": 1024.18,
+      "valor": 1029.09,
       "unidad": "CLP",
-      "var_ww": "▼ 7,75",
+      "var_ww": "▲ 2,99",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "euro": {
       "nombre": "Euro Observado",
-      "valor": 1113.6,
+      "valor": 1110.85,
       "unidad": "CLP",
-      "var_ww": "▼ 6,97",
+      "var_ww": "▲ 1,19",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
