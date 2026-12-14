@@ -199,8 +199,9 @@
   "ipc": {
     "nombre": "Índice de Precios al Consumidor (IPC)",
     "variacion_mensual_pct": 0.6,
-    "variacion_anual_pct": 5.0,
-    "acumulado_ano_pct": 5.2,
+    "variacion_anual_pct": 4.8,
+    "variacion_anual_previa_pct": 4.5,
+    "acumulado_ano_pct": 5.0,
     "mes_referencia": "Noviembre 2026",
     "fecha_publicacion": "2026-12-07",
     "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",

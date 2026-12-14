@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-14T15:52:59.293479+00:00",
+    "fecha_actualizacion_utc": "2026-12-14T15:58:32.855857+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -78,7 +78,7 @@
       "nombre": "Yuan Chino",
       "valor": 154.26,
       "unidad": "CLP",
-      "var_ww": "▼ 1,05",
+      "var_ww": "▼ 1,14",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
@@ -92,17 +92,17 @@
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 85.58,
+      "valor": 85.69,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 4,31",
+      "var_ww": "▼ 4,20",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 78.11,
+      "valor": 78.21,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 3,48",
+      "var_ww": "▼ 3,38",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
@@ -118,7 +118,10 @@
       "nombre": "IPC Mensual",
       "valor": 0.6,
       "unidad": "%",
-      "var_ww": "5,0% a/a",
+      "periodo": "Noviembre 2026",
+      "acumulado_ano": 5.0,
+      "var_12m": 4.8,
+      "var_ww": "4,8% a/a",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
     },
@@ -126,6 +129,7 @@
       "nombre": "Tasa de Desocupación",
       "valor": 10.0,
       "unidad": "%",
+      "periodo": "Agosto – Octubre 2026",
       "var_ww": "ENE - INE",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/mercado-laboral/ocupacion-y-desocupacion"

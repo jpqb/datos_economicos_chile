@@ -788,15 +788,15 @@
           { 
             key: "ipc_mensual", serieKey: "ipc", titulo: "IPC Mensual", 
             valor: FormatoCL.pct(indMap.ipc_mensual.valor, 1, true), 
-            sub: "Septiembre 2026", var: "INE Oficial", icon: "trending-up", 
+            sub: indMap.ipc_mensual.periodo || "Último registro INE", var: indMap.ipc_mensual.var_ww || "INE Oficial", icon: "trending-up", 
             fuente: indMap.ipc_mensual.fuente, url: indMap.ipc_mensual.url_fuente,
-            tipTitulo: "Variación Mensual (m/m)",
-            tipDesc: "Variación porcentual mensual oficial del Índice de Precios al Consumidor reportada por el INE."
+            tipTitulo: "Variación Mensual (m/m) y 12 Meses",
+            tipDesc: "Variación porcentual mensual y a doce meses oficial del Índice de Precios al Consumidor reportada por el INE."
           },
           { 
             key: "desempleo", serieKey: "desempleo", titulo: "Desempleo", 
             valor: FormatoCL.pct(indMap.desempleo.valor, 1), 
-            sub: "Trimestre Jun-Ago (INE)", var: "ENE - INE", icon: "users", 
+            sub: indMap.desempleo.periodo ? `Trimestre ${indMap.desempleo.periodo}` : "Trimestre Móvil (INE)", var: "ENE - INE", icon: "users", 
             fuente: indMap.desempleo.fuente, url: indMap.desempleo.url_fuente,
             tipTitulo: "Variación por Trimestre Móvil",
             tipDesc: "Tasa de desocupación estimada para el último trimestre móvil por la Encuesta Nacional de Empleo (ENE)."

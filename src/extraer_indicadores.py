@@ -358,23 +358,68 @@ def extraer_desempleo_online_ine() -> Optional[Dict[str, Any]]:
 
 def extraer_ipc_online_ine() -> Optional[Dict[str, Any]]:
     """
-    Extrae la variación mensual del IPC oficial y el mes de referencia
-    directamente desde el portal del Instituto Nacional de Estadísticas (INE).
+    Extrae la variación mensual, acumulada en el año y a doce meses del IPC oficial
+    directamente desde el portal del Instituto Nacional de Estadísticas (INE) y su
+    comunicado oficial de prensa vinculado en la misma portada.
     """
     url = FUENTES_OFICIALES["ine_ipc"]["url"]
-    logger.info("🌐 Conectando con INE oficial para IPC mensual en vivo...")
+    logger.info("🌐 Conectando con INE oficial para IPC (mensual, 12m y acumulado) en vivo...")
     try:
         r = requests.get(url, headers=CABECERAS_WEB, timeout=12)
-        if r.status_code == 200:
-            m = re.search(r"[IÍ]ndice de Precios al Consumidor.*?class=['\"]cifraV3['\"]>([0-9\.,]+)%.*?class=['\"]periodoCifraV3['\"]>(.*?)</p>", r.text, re.DOTALL | re.IGNORECASE)
-            if m:
-                ipc_var = float(m.group(1).replace('.', '').replace(',', '.'))
-                periodo_raw = re.sub(r'<[^>]+>', ' ', m.group(2))
-                periodo_limpio = ' '.join(periodo_raw.split())
-                m_mes = re.search(r'variaci[oó]n\s*mensual\s*([a-zA-ZáéíóúÁÉÍÓÚ]+)\s*([0-9]{4})', periodo_limpio, re.IGNORECASE)
-                mes_ref = f"{m_mes.group(1).capitalize()} {m_mes.group(2)}" if m_mes else periodo_limpio
-                logger.info(f"✔ IPC extraído en vivo desde INE: {ipc_var}% (Mes: {mes_ref})")
-                return {"valor_mensual": ipc_var, "mes_referencia": mes_ref}
+        if r.status_code != 200:
+            return None
+
+        resultado: Dict[str, Any] = {}
+        m = re.search(
+            r"[IÍ]ndice de Precios al Consumidor.*?class=['\"]cifraV3['\"]>([0-9\.,-]+)%.*?class=['\"]periodoCifraV3['\"]>(.*?)</p>",
+            r.text, re.DOTALL | re.IGNORECASE
+        )
+        if m:
+            ipc_var = float(m.group(1).replace('.', '').replace(',', '.'))
+            periodo_raw = re.sub(r'<[^>]+>', ' ', m.group(2))
+            periodo_limpio = ' '.join(periodo_raw.split())
+            m_mes = re.search(r'variaci[oó]n\s*mensual\s*([a-zA-ZáéíóúÁÉÍÓÚ]+)\s*([0-9]{4})', periodo_limpio, re.IGNORECASE)
+            mes_ref = f"{m_mes.group(1).capitalize()} {m_mes.group(2)}" if m_mes else periodo_limpio
+            resultado["valor_mensual"] = ipc_var
+            resultado["mes_referencia"] = mes_ref
+
+        # Seguir el comunicado de prensa oficial más reciente del IPC enlazado en la portada INE
+        m_news = re.search(
+            r'href=["\']([^"\']*sala-de-prensa/prensa/general/noticia/(\d{4})/(\d{2})/(\d{2})/[^"\']*(?:ipc|precios-al-consumidor)[^"\']*)["\']',
+            r.text, re.IGNORECASE
+        )
+        if m_news:
+            rel_href, y_pub, m_pub, d_pub = m_news.groups()
+            resultado["fecha_publicacion"] = f"{y_pub}-{m_pub}-{d_pub}"
+            clean_href = htmllib.unescape(rel_href)
+            if clean_href.startswith("http"):
+                url_news = clean_href
+            else:
+                clean_href = re.sub(r'^(?:\.\./)+', '/', clean_href)
+                url_news = "https://www.ine.gob.cl" + (clean_href if clean_href.startswith("/") else "/" + clean_href)
+            try:
+                rn = requests.get(url_news, headers=CABECERAS_WEB, timeout=12)
+                if rn.status_code == 200:
+                    txt = ' '.join(re.sub(r'<[^>]+>', ' ', rn.text).split())
+                    m_acum = re.search(r'acumul(?:ando|ó|a)\s+(?:un\s+)?(-?[0-9]+,[0-9]+)%', txt, re.IGNORECASE)
+                    m_12m = re.search(r'(?:y\s+(?:de\s+)?|en\s+)(-?[0-9]+,[0-9]+)%\s+a\s+(?:doce|12)\s+meses', txt, re.IGNORECASE)
+                    if not m_12m:
+                        m_12m = re.search(r'(?:doce|12)\s+meses[^0-9-]{0,30}(-?[0-9]+,[0-9]+)%', txt, re.IGNORECASE)
+                    if m_acum:
+                        resultado["acumulado_ano"] = float(m_acum.group(1).replace(',', '.'))
+                    if m_12m:
+                        resultado["valor_12m"] = float(m_12m.group(1).replace(',', '.'))
+            except Exception as e_news:
+                logger.warning(f"⚠️ No se pudo leer comunicado de prensa IPC del INE: {e_news}")
+
+        if "valor_mensual" in resultado:
+            logger.info(
+                f"✔ IPC extraído en vivo desde INE ({resultado.get('mes_referencia')}): "
+                f"{resultado['valor_mensual']}% m/m | "
+                f"{resultado.get('valor_12m', 'N/D')}% a/a | "
+                f"{resultado.get('acumulado_ano', 'N/D')}% acumulado"
+            )
+            return resultado
     except Exception as e:
         logger.warning(f"⚠️ Error al consultar IPC en vivo del INE: {e} (usando respaldo base)")
     return None
@@ -546,62 +591,81 @@ def ejecutar_pipeline_multivariable():
     series_bcch = datos_bcch["series_diarias"]
     serie_ipc_bcch = datos_bcch["serie_ipc_mensual"]
 
-    # 2. Actualizar IPC con serie oficial BCCh/INE (mensual, 12 meses y acumulado del año)
+    # 2. Actualizar IPC con comunicado oficial INE (exacto m/m, 12m y acumulado) + serie histórica BCCh
     ipc_base = base_periodica.get("ipc", {})
     ipc_online = extraer_ipc_online_ine()
     ipc_var_aa_prev = None
 
+    if serie_ipc_bcch and len(serie_ipc_bcch) >= 13:
+        ipc_var_aa_prev = calcular_inflacion_compuesta([p["valor"] for p in serie_ipc_bcch[-13:-1]])
+        # Ajustar si existía un valor oficial previo guardado para el mes anterior
+        if ipc_base.get("variacion_anual_previa_pct") is not None:
+            ipc_var_aa_prev = float(ipc_base["variacion_anual_previa_pct"])
+
+    # Prioridad 1: cifras oficiales exactas del comunicado INE (sin error de redondeo compuesto)
+    mes_ref_nuevo = None
+    var_m_nuevo = None
+    var_aa_nuevo = None
+    acum_ano_nuevo = None
+    fecha_pub_nueva = None
+
+    if ipc_online:
+        mes_ref_nuevo = ipc_online.get("mes_referencia")
+        var_m_nuevo = ipc_online.get("valor_mensual")
+        var_aa_nuevo = ipc_online.get("valor_12m")
+        acum_ano_nuevo = ipc_online.get("acumulado_ano")
+        fecha_pub_nueva = ipc_online.get("fecha_publicacion")
+
     if serie_ipc_bcch:
-        # Asegurar que el último mes oficial de BCCh/INE esté reflejado
         ultimo_ipc = serie_ipc_bcch[-1]
         ultimo_ano, ultimo_mes = int(ultimo_ipc["fecha"][:4]), int(ultimo_ipc["fecha"][5:7])
-        mes_ref_bcch = f"{MESES_NOMBRES[ultimo_mes - 1]} {ultimo_ano}"
-        var_m_bcch = round(float(ultimo_ipc["valor"]), 1)
-
-        ultimos_12 = [p["valor"] for p in serie_ipc_bcch[-12:]]
-        var_aa_bcch = calcular_inflacion_compuesta(ultimos_12) if len(ultimos_12) == 12 else float(ipc_base.get("variacion_anual_pct", 4.5))
-        if len(serie_ipc_bcch) >= 13:
-            ipc_var_aa_prev = calcular_inflacion_compuesta([p["valor"] for p in serie_ipc_bcch[-13:-1]])
-
-        del_ano = [p["valor"] for p in serie_ipc_bcch if p["fecha"].startswith(f"{ultimo_ano}-")]
-        acum_ano_bcch = calcular_inflacion_compuesta(del_ano) if del_ano else var_aa_bcch
-
-        cambio_ipc = (
-            ipc_base.get("mes_referencia") != mes_ref_bcch
-            or ipc_base.get("variacion_mensual_pct") != var_m_bcch
-            or ipc_base.get("variacion_anual_pct") != var_aa_bcch
-            or ipc_base.get("acumulado_ano_pct") != acum_ano_bcch
-        )
-        if cambio_ipc:
-            logger.info(
-                f"🔄 IPC sincronizado en vivo ({mes_ref_bcch}): "
-                f"{var_m_bcch}% m/m | {var_aa_bcch}% a/a | {acum_ano_bcch}% acumulado"
-            )
-            if ipc_base.get("mes_referencia") != mes_ref_bcch:
-                ipc_base["fecha_publicacion"] = fecha_hoy
-            ipc_base["variacion_mensual_pct"] = var_m_bcch
-            ipc_base["variacion_anual_pct"] = var_aa_bcch
-            ipc_base["acumulado_ano_pct"] = acum_ano_bcch
-            ipc_base["mes_referencia"] = mes_ref_bcch
-            ipc_base["documento_oficial"] = f"Boletín Estadístico Mensual IPC {mes_ref_bcch}"
-            modificado_base = True
+        if not mes_ref_nuevo:
+            mes_ref_nuevo = f"{MESES_NOMBRES[ultimo_mes - 1]} {ultimo_ano}"
+        if var_m_nuevo is None:
+            var_m_nuevo = round(float(ultimo_ipc["valor"]), 1)
+        if var_aa_nuevo is None:
+            ultimos_12 = [p["valor"] for p in serie_ipc_bcch[-12:]]
+            var_aa_nuevo = calcular_inflacion_compuesta(ultimos_12) if len(ultimos_12) == 12 else float(ipc_base.get("variacion_anual_pct", 4.8))
+        if acum_ano_nuevo is None:
+            del_ano = [p["valor"] for p in serie_ipc_bcch if p["fecha"].startswith(f"{ultimo_ano}-")]
+            acum_ano_nuevo = calcular_inflacion_compuesta(del_ano) if del_ano else var_aa_nuevo
 
         # Actualizar serie histórica 10 años de IPC con datos oficiales de BCCh (>= 2016)
         serie_ipc_10y_oficial = [p for p in serie_ipc_bcch if p["fecha"] >= "2016-01-01"]
         if serie_ipc_10y_oficial != ipc_base.get("serie_historica_10y"):
             ipc_base["serie_historica_10y"] = serie_ipc_10y_oficial
             modificado_base = True
-        base_periodica["ipc"] = ipc_base
-    elif ipc_online:
-        m_online = ipc_online["mes_referencia"]
-        v_ipc_online = ipc_online["valor_mensual"]
-        if ipc_base.get("mes_referencia") != m_online or ipc_base.get("variacion_mensual_pct") != v_ipc_online:
-            logger.info(f"🔄 INE publicó nuevo IPC: {v_ipc_online}% ({m_online}). Sincronizando base...")
-            ipc_base["variacion_mensual_pct"] = v_ipc_online
-            ipc_base["mes_referencia"] = m_online
-            ipc_base["fecha_publicacion"] = fecha_hoy
-            base_periodica["ipc"] = ipc_base
+
+    if mes_ref_nuevo and var_m_nuevo is not None:
+        if var_aa_nuevo is None:
+            var_aa_nuevo = float(ipc_base.get("variacion_anual_pct", 4.8))
+        if acum_ano_nuevo is None:
+            acum_ano_nuevo = float(ipc_base.get("acumulado_ano_pct", 5.0))
+
+        cambio_mes = ipc_base.get("mes_referencia") != mes_ref_nuevo
+        cambio_ipc = (
+            cambio_mes
+            or ipc_base.get("variacion_mensual_pct") != var_m_nuevo
+            or ipc_base.get("variacion_anual_pct") != var_aa_nuevo
+            or ipc_base.get("acumulado_ano_pct") != acum_ano_nuevo
+            or (fecha_pub_nueva and ipc_base.get("fecha_publicacion") != fecha_pub_nueva)
+        )
+        if cambio_ipc:
+            if cambio_mes and ipc_base.get("variacion_anual_pct") is not None:
+                ipc_base["variacion_anual_previa_pct"] = float(ipc_base["variacion_anual_pct"])
+                ipc_var_aa_prev = float(ipc_base["variacion_anual_pct"])
+            logger.info(
+                f"🔄 IPC sincronizado en vivo ({mes_ref_nuevo}): "
+                f"{var_m_nuevo}% m/m | {var_aa_nuevo}% a/a | {acum_ano_nuevo}% acumulado"
+            )
+            ipc_base["fecha_publicacion"] = fecha_pub_nueva or ipc_base.get("fecha_publicacion") or fecha_hoy
+            ipc_base["variacion_mensual_pct"] = var_m_nuevo
+            ipc_base["variacion_anual_pct"] = var_aa_nuevo
+            ipc_base["acumulado_ano_pct"] = acum_ano_nuevo
+            ipc_base["mes_referencia"] = mes_ref_nuevo
+            ipc_base["documento_oficial"] = f"Boletín Estadístico Mensual IPC {mes_ref_nuevo}"
             modificado_base = True
+        base_periodica["ipc"] = ipc_base
 
     # 3. Consultar Desempleo en vivo del INE
     desempleo_online = extraer_desempleo_online_ine()
@@ -1126,7 +1190,7 @@ def ejecutar_pipeline_multivariable():
             "variacion_ww": ipc_var_ww_str,
             "fuente_oficial": ipc_info["fuente_oficial"],
             "url_fuente_oficial": ipc_info["url_fuente"],
-            "lectura_analitica": f"IPC de {ipc_info.get('mes_referencia', 'último mes')} con {formatear_numero_cl(ipc_var_mm, 1)}% mensual y {formatear_numero_cl(ipc_var_aa, 1)}% a doce meses."
+            "lectura_analitica": f"IPC de {ipc_info.get('mes_referencia', 'último mes')} con {formatear_numero_cl(ipc_var_mm, 1)}% mensual, {formatear_numero_cl(ipc_var_aa, 1)}% a doce meses y {formatear_numero_cl(float(ipc_info.get('acumulado_ano_pct', ipc_var_aa)), 1)}% acumulado en el año."
         },
         {
             "variable": "Tasa de Desocupación Nacional (último registro oficial ENE - INE) (%)",
@@ -1174,8 +1238,8 @@ def ejecutar_pipeline_multivariable():
             "petroleo_brent": {"nombre": "Petróleo Brent", "valor": brent_actual, "unidad": "US$/bbl", "var_ww": formatear_variacion_semanal(brent_actual, brent_prev), "fuente": FUENTES_OFICIALES["fred_brent"]["nombre"], "url_fuente": FUENTES_OFICIALES["fred_brent"]["url"]},
             "petroleo_wti": {"nombre": "Petróleo WTI", "valor": wti_actual, "unidad": "US$/bbl", "var_ww": formatear_variacion_semanal(wti_actual, wti_prev), "fuente": FUENTES_OFICIALES["fred_wti"]["nombre"], "url_fuente": FUENTES_OFICIALES["fred_wti"]["url"]},
             "tpm": {"nombre": "Tasa de Política Monetaria", "valor": tpm_info["valor_actual"], "unidad": "%", "var_ww": tpm_var_str, "fuente": tpm_info["fuente_oficial"], "url_fuente": tpm_info["url_fuente"]},
-            "ipc_mensual": {"nombre": "IPC Mensual", "valor": ipc_info["variacion_mensual_pct"], "unidad": "%", "var_ww": f"{formatear_numero_cl(ipc_var_aa, 1)}% a/a", "fuente": ipc_info["fuente_oficial"], "url_fuente": ipc_info["url_fuente"]},
-            "desempleo": {"nombre": "Tasa de Desocupación", "valor": desempleo_info["valor_actual"], "unidad": "%", "var_ww": "ENE - INE", "fuente": desempleo_info["fuente_oficial"], "url_fuente": desempleo_info["url_fuente"]},
+            "ipc_mensual": {"nombre": "IPC Mensual", "valor": ipc_info["variacion_mensual_pct"], "unidad": "%", "periodo": ipc_info.get("mes_referencia", ""), "acumulado_ano": ipc_info.get("acumulado_ano_pct"), "var_12m": ipc_var_aa, "var_ww": f"{formatear_numero_cl(ipc_var_aa, 1)}% a/a", "fuente": ipc_info["fuente_oficial"], "url_fuente": ipc_info["url_fuente"]},
+            "desempleo": {"nombre": "Tasa de Desocupación", "valor": desempleo_info["valor_actual"], "unidad": "%", "periodo": desempleo_info.get("trimestre_movil", ""), "var_ww": "ENE - INE", "fuente": desempleo_info["fuente_oficial"], "url_fuente": desempleo_info["url_fuente"]},
         }
     }
 
