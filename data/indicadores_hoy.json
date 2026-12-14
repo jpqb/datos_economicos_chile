@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-14T15:58:32.855857+00:00",
+    "fecha_actualizacion_utc": "2026-12-14T19:20:24.308260+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -78,7 +78,7 @@
       "nombre": "Yuan Chino",
       "valor": 154.26,
       "unidad": "CLP",
-      "var_ww": "▼ 1,14",
+      "var_ww": "▼ 1,05",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
@@ -92,17 +92,17 @@
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 85.69,
+      "valor": 85.12,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 4,20",
+      "var_ww": "▼ 4,77",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 78.21,
+      "valor": 77.95,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 3,38",
+      "var_ww": "▼ 3,64",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
