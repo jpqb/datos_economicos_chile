@@ -2,7 +2,9 @@
   "metadatos": {
     "titulo": "Cuadro de Variables Macroeconómicas y Financieras",
     "fecha_emision": "2026-12-14",
-    "semana_analizada": "2026-12-07 al 2026-12-14",
+    "semana_analizada": "2026-12-07 al 2026-12-13",
+    "fecha_cierre_viernes": "2026-12-11",
+    "fecha_cierre_previo": "2026-12-04",
     "proveedor": "Repositorio Oficial de Datos Económicos de Chile (UCEN)",
     "url_proveedor": "https://jpqb.github.io/datos_economicos_chile/",
     "licencia": "Datos Públicos Abiertos"
@@ -14,71 +16,71 @@
       "variacion_ww": "▬ Estable",
       "fuente_oficial": "Banco Central de Chile",
       "url_fuente_oficial": "https://www.bcentral.cl/areas/politica-monetaria",
-      "lectura_analitica": "El Consejo acordó mantener la tasa en 4,5% por unanimidad, enfocado en anclar expectativas inflacionarias."
+      "lectura_analitica": "Tasa de Política Monetaria vigente en 4,5% según registros oficiales del Banco Central de Chile."
     },
     {
       "variable": "Dólar Observado (USD/CLP) ($ CLP)",
-      "cierre_semanal": "1.031,20",
-      "variacion_ww": "▼ 4,70",
+      "cierre_semanal": "1.029,09",
+      "variacion_ww": "▲ 2,99",
       "fuente_oficial": "Banco Central de Chile",
       "url_fuente_oficial": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
-      "lectura_analitica": "Cotización del tipo de cambio influenciada por presiones externas y diferenciales de tasas."
+      "lectura_analitica": "Cierre oficial del viernes 2026-12-11 influenciado por condiciones externas y diferenciales de tasas."
     },
     {
       "variable": "Euro Observado (EUR/CLP) ($ CLP)",
-      "cierre_semanal": "1.111,33",
-      "variacion_ww": "▼ 10,99",
+      "cierre_semanal": "1.110,85",
+      "variacion_ww": "▲ 1,19",
       "fuente_oficial": "Banco Central de Chile (BDE)",
       "url_fuente_oficial": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
-      "lectura_analitica": "Paridad cambiaria oficial fijada por el Banco Central a partir del arbitraje EUR/USD en mercados globales."
+      "lectura_analitica": "Paridad cambiaria oficial del viernes 2026-12-11 fijada por el Banco Central según arbitraje EUR/USD."
     },
     {
       "variable": "Yuan Chino (CNY/CLP) ($ CLP)",
-      "cierre_semanal": "147,09",
-      "variacion_ww": "▬ Estable",
+      "cierre_semanal": "154,10",
+      "variacion_ww": "▲ 0,03",
       "fuente_oficial": "Banco Central de Chile (BDE)",
       "url_fuente_oficial": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
-      "lectura_analitica": "Tipo de cambio oficial reportado por el Banco Central conforme a la paridad oficial con el Banco Popular de China."
+      "lectura_analitica": "Tipo de cambio nominal CNY/CLP al cierre del viernes 2026-12-11 conforme a paridad USD/CNY y BCCh."
     },
     {
       "variable": "Unidad de Fomento (UF) ($ CLP)",
-      "cierre_semanal": "41.542,00",
-      "variacion_ww": "▲ 53,86",
+      "cierre_semanal": "41.517,96",
+      "variacion_ww": "▲ 50,51",
       "fuente_oficial": "Servicio de Impuestos Internos (SII)",
       "url_fuente_oficial": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
-      "lectura_analitica": "La UF mantiene su reajuste diario legal conforme a la variación del IPC reportado por el INE."
+      "lectura_analitica": "Valor oficial al viernes 2026-12-11; mantiene reajuste diario legal conforme a la variación del IPC."
     },
     {
       "variable": "Cobre (LME / Cochilco) (US$/lb)",
-      "cierre_semanal": "6,58",
-      "variacion_ww": "▼ 0,08",
+      "cierre_semanal": "5,58",
+      "variacion_ww": "▼ 0,01",
       "fuente_oficial": "London Metal Exchange (LME) / Cochilco",
       "url_fuente_oficial": "https://www.cochilco.cl/web/la-rueda-diaria/",
-      "lectura_analitica": "Precio spot oficial de liquidación en la Bolsa de Metales de Londres certificado diariamente por Cochilco en La Rueda."
+      "lectura_analitica": "Precio spot oficial de liquidación en Londres al cierre del viernes 2026-12-11 (BCCh / Cochilco)."
     },
     {
       "variable": "Petróleo Brent (US$/bbl)",
-      "cierre_semanal": "126,55",
-      "variacion_ww": "▲ 1,67",
+      "cierre_semanal": "84,77",
+      "variacion_ww": "▼ 6,86",
       "fuente_oficial": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente_oficial": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
-      "lectura_analitica": "Sensibilidad a tensiones geopolíticas y cuotas de bombeo de la OPEP+."
+      "lectura_analitica": "Cotización de cierre al viernes 2026-12-11 sujeta a oferta global y prima de riesgo geopolítico."
     },
     {
       "variable": "Petróleo WTI (US$/bbl)",
-      "cierre_semanal": "101,91",
-      "variacion_ww": "▲ 2,36",
+      "cierre_semanal": "77,20",
+      "variacion_ww": "▼ 5,95",
       "fuente_oficial": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente_oficial": "https://fred.stlouisfed.org/series/DCOILWTICO",
-      "lectura_analitica": "Referencia estadounidense condicionada por inventarios de crudo en Cushing."
+      "lectura_analitica": "Referencia estadounidense al cierre del viernes 2026-12-11 condicionada por inventarios y demanda global."
     },
     {
       "variable": "Inflación IPC (último registro oficial INE) (Var. % m/m y a/a)",
-      "cierre_semanal": "0,6% m/m; 4,5% a/a",
-      "variacion_ww": "▬ Estable",
+      "cierre_semanal": "0,6% m/m; 5,0% a/a",
+      "variacion_ww": "▲ 0,3 pp a/a",
       "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente_oficial": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
-      "lectura_analitica": "IPC de Noviembre 2026 con 0,6% mensual y 4,5% a doce meses."
+      "lectura_analitica": "IPC de Noviembre 2026 con 0,6% mensual y 5,0% a doce meses."
     },
     {
       "variable": "Tasa de Desocupación Nacional (último registro oficial ENE - INE) (%)",

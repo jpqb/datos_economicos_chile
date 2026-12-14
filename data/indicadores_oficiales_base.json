@@ -199,13 +199,13 @@
   "ipc": {
     "nombre": "Índice de Precios al Consumidor (IPC)",
     "variacion_mensual_pct": 0.6,
-    "variacion_anual_pct": 4.5,
-    "acumulado_ano_pct": 4.5,
+    "variacion_anual_pct": 5.0,
+    "acumulado_ano_pct": 5.2,
     "mes_referencia": "Noviembre 2026",
     "fecha_publicacion": "2026-12-07",
     "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
     "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
-    "documento_oficial": "Boletín Estadístico Mensual IPC Octubre 2026",
+    "documento_oficial": "Boletín Estadístico Mensual IPC Noviembre 2026",
     "serie_historica_10y": [
       {
         "fecha": "2016-01-31",
@@ -329,7 +329,7 @@
       },
       {
         "fecha": "2018-07-31",
-        "valor": 0.3
+        "valor": 0.4
       },
       {
         "fecha": "2018-08-31",
@@ -373,7 +373,7 @@
       },
       {
         "fecha": "2019-06-30",
-        "valor": -0.1
+        "valor": 0.0
       },
       {
         "fecha": "2019-07-31",
@@ -573,7 +573,7 @@
       },
       {
         "fecha": "2023-08-31",
-        "valor": 0.4
+        "valor": 0.1
       },
       {
         "fecha": "2023-09-30",
@@ -629,7 +629,7 @@
       },
       {
         "fecha": "2024-10-31",
-        "valor": 0.6
+        "valor": 1.0
       },
       {
         "fecha": "2024-11-30",
@@ -637,11 +637,11 @@
       },
       {
         "fecha": "2024-12-31",
-        "valor": -0.1
+        "valor": -0.2
       },
       {
         "fecha": "2025-01-31",
-        "valor": 0.8
+        "valor": 1.1
       },
       {
         "fecha": "2025-02-28",
@@ -653,7 +653,7 @@
       },
       {
         "fecha": "2025-04-30",
-        "valor": 0.3
+        "valor": 0.2
       },
       {
         "fecha": "2025-05-31",
@@ -661,63 +661,63 @@
       },
       {
         "fecha": "2025-06-30",
-        "valor": -0.1
+        "valor": -0.4
       },
       {
         "fecha": "2025-07-31",
-        "valor": 0.6
+        "valor": 0.9
       },
       {
         "fecha": "2025-08-31",
-        "valor": 0.3
-      },
-      {
-        "fecha": "2025-09-30",
-        "valor": 0.2
-      },
-      {
-        "fecha": "2025-10-31",
-        "valor": 0.4
-      },
-      {
-        "fecha": "2025-11-30",
-        "valor": 0.2
-      },
-      {
-        "fecha": "2025-12-31",
         "valor": 0.0
       },
       {
-        "fecha": "2026-01-31",
-        "valor": 0.7
-      },
-      {
-        "fecha": "2026-02-28",
-        "valor": 0.6
-      },
-      {
-        "fecha": "2026-03-31",
+        "fecha": "2025-09-30",
         "valor": 0.4
       },
       {
+        "fecha": "2025-10-31",
+        "valor": 0.0
+      },
+      {
+        "fecha": "2025-11-30",
+        "valor": 0.3
+      },
+      {
+        "fecha": "2025-12-31",
+        "valor": -0.2
+      },
+      {
+        "fecha": "2026-01-31",
+        "valor": 0.4
+      },
+      {
+        "fecha": "2026-02-28",
+        "valor": 0.0
+      },
+      {
+        "fecha": "2026-03-31",
+        "valor": 1.0
+      },
+      {
         "fecha": "2026-04-30",
-        "valor": 0.5
+        "valor": 1.3
       },
       {
         "fecha": "2026-05-31",
-        "valor": 0.3
+        "valor": 0.2
       },
       {
         "fecha": "2026-06-30",
-        "valor": -0.1
+        "valor": 0.0
       },
       {
         "fecha": "2026-07-31",
-        "valor": 0.7
+        "valor": 0.1
       },
       {
         "fecha": "2026-08-31",
-        "valor": 0.3
+        "valor": 0.6
       },
       {
         "fecha": "2026-09-30",
@@ -726,6 +726,10 @@
       {
         "fecha": "2026-10-31",
         "valor": 0.5
+      },
+      {
+        "fecha": "2026-11-30",
+        "valor": 0.6
       }
     ]
   },
@@ -1961,7 +1965,7 @@
     },
     {
       "fecha": "2026-12-01",
-      "valor": 1033.62
+      "valor": 1034.97
     },
     {
       "fecha": "2026-12-02",
@@ -1969,7 +1973,7 @@
     },
     {
       "fecha": "2026-12-03",
-      "valor": 1031.93
+      "valor": 1024.61
     },
     {
       "fecha": "2026-12-04",
@@ -2007,39 +2011,39 @@
     },
     {
       "fecha": "2026-10-02",
-      "valor": 1095.59
+      "valor": 1104.57
     },
     {
       "fecha": "2026-10-05",
-      "valor": 1098.15
+      "valor": 1108.41
     },
     {
       "fecha": "2026-10-06",
-      "valor": 1088.25
+      "valor": 1094.96
     },
     {
       "fecha": "2026-10-07",
-      "valor": 1079.16
+      "valor": 1089.73
     },
     {
       "fecha": "2026-10-08",
-      "valor": 1092.61
+      "valor": 1097.13
     },
     {
       "fecha": "2026-10-09",
-      "valor": 1096.16
+      "valor": 1100.46
     },
     {
       "fecha": "2026-10-13",
-      "valor": 1094.9
+      "valor": 1095.5
     },
     {
       "fecha": "2026-10-14",
-      "valor": 1098.31
+      "valor": 1097.69
     },
     {
       "fecha": "2026-10-15",
-      "valor": 1106.78
+      "valor": 1099.02
     },
     {
       "fecha": "2026-10-16",
@@ -2211,7 +2215,7 @@
     },
     {
       "fecha": "2026-12-01",
-      "valor": 1130.63
+      "valor": 1125.21
     },
     {
       "fecha": "2026-12-02",
@@ -2219,7 +2223,7 @@
     },
     {
       "fecha": "2026-12-03",
-      "valor": 1120.57
+      "valor": 1110.57
     },
     {
       "fecha": "2026-12-04",
@@ -2247,7 +2251,7 @@
     },
     {
       "fecha": "2026-12-10",
-      "valor": 1117.69
+      "valor": 1113.6
     },
     {
       "fecha": "2026-12-11",
@@ -2336,223 +2340,32 @@
       "valor": 148.48
     },
     {
-      "fecha": "2026-10-27",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-10-28",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-10-29",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-10-30",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-10-31",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-01",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-02",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-03",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-04",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-05",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-06",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-07",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-08",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-09",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-10",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-11",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-12",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-13",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-14",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-15",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-16",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-17",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-18",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-19",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-20",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-21",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-22",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-23",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-24",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-25",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-26",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-27",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-28",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-29",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-11-30",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-01",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-02",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-03",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-04",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-05",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-06",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-07",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-08",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-09",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-10",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-11",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-12",
-      "valor": 147.09
-    },
-    {
-      "fecha": "2026-12-13",
-      "valor": 147.09
-    },
-    {
       "fecha": "2026-12-14",
-      "valor": 147.09
+      "valor": 154.26
     }
   ],
   "cobre_cochilco": {
     "nombre": "Precio del Cobre Spot (BML - Cochilco)",
-    "valor_actual": 6.58,
-    "cierre_semana_previa": 6.66,
+    "valor_actual": 5.58,
+    "cierre_semana_previa": 5.59,
     "unidad": "US$/lb",
     "fuente_oficial": "London Metal Exchange (LME) / Cochilco",
     "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/",
-    "documento_oficial": "Informe Diario La Rueda BML"
+    "documento_oficial": "Informe Diario La Rueda BML",
+    "fecha_actualizacion": "2026-12-14"
   },
   "petroleo_fred_oficial": {
-    "fecha": "2026-10-14",
+    "fecha": "2026-12-11",
     "wti": {
-      "valor": 101.91,
-      "cierre_previo": 99.55,
+      "valor": 77.2,
+      "cierre_previo": 83.15,
       "unidad": "US$/bbl",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
     "brent": {
-      "valor": 126.55,
-      "cierre_previo": 124.88,
+      "valor": 84.77,
+      "cierre_previo": 91.63,
       "unidad": "US$/bbl",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
