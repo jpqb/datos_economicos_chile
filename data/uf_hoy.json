@@ -5,13 +5,13 @@
     "fuente_oficial": "Servicio de Impuestos Internos (SII)",
     "url_fuente_oficial": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
     "licencia": "Datos Públicos Abiertos",
-    "fecha_extraccion_utc": "2026-12-13T17:46:29.488798+00:00",
+    "fecha_extraccion_utc": "2026-12-14T03:45:46.327135+00:00",
     "nota": "Valores oficiales consolidados sin proyecciones."
   },
   "hoy": {
-    "fecha": "2026-12-13",
-    "valor_clp": 41533.99,
-    "variacion_diaria_clp": 8.02,
+    "fecha": "2026-12-14",
+    "valor_clp": 41542.0,
+    "variacion_diaria_clp": 8.01,
     "variacion_diaria_pct": 0.0193
   }
 }

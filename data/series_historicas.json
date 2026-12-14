@@ -16004,6 +16004,10 @@
       {
         "fecha": "2026-12-13",
         "valor": 41533.99
+      },
+      {
+        "fecha": "2026-12-14",
+        "valor": 41542.0
       }
     ]
   },
@@ -26916,6 +26920,10 @@
       {
         "fecha": "2026-12-11",
         "valor": 1029.09
+      },
+      {
+        "fecha": "2026-12-14",
+        "valor": 1031.2
       }
     ]
   },
@@ -26925,14 +26933,6 @@
     "fuente_oficial": "Banco Central de Chile (BDE)",
     "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
     "serie": [
-      {
-        "fecha": "2016-12-12",
-        "valor": 678.86
-      },
-      {
-        "fecha": "2016-12-13",
-        "valor": 676.17
-      },
       {
         "fecha": "2016-12-14",
         "valor": 675.57
@@ -37400,6 +37400,10 @@
       {
         "fecha": "2026-12-13",
         "valor": 1103.49
+      },
+      {
+        "fecha": "2026-12-14",
+        "valor": 1111.33
       }
     ]
   },
@@ -37409,14 +37413,6 @@
     "fuente_oficial": "Banco Central de Chile (BDE)",
     "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
     "serie": [
-      {
-        "fecha": "2016-12-12",
-        "valor": 94.58
-      },
-      {
-        "fecha": "2016-12-13",
-        "valor": 94.12
-      },
       {
         "fecha": "2016-12-14",
         "valor": 94.38
@@ -46295,6 +46291,10 @@
       },
       {
         "fecha": "2026-12-13",
+        "valor": 147.09
+      },
+      {
+        "fecha": "2026-12-14",
         "valor": 147.09
       }
     ]
@@ -56363,10 +56363,10 @@
       },
       {
         "fecha": "2026-12-11",
-        "valor": 5.46
+        "valor": 5.39
       },
       {
-        "fecha": "2026-12-13",
+        "fecha": "2026-12-14",
         "valor": 6.58
       }
     ]
@@ -66439,7 +66439,11 @@
       },
       {
         "fecha": "2026-12-11",
-        "valor": 83.04
+        "valor": 84.77
+      },
+      {
+        "fecha": "2026-12-14",
+        "valor": 83.67
       }
     ]
   },
@@ -76508,6 +76512,10 @@
       {
         "fecha": "2026-12-11",
         "valor": 77.2
+      },
+      {
+        "fecha": "2026-12-14",
+        "valor": 77.73
       }
     ]
   },
