@@ -1,9 +1,9 @@
 {
   "tpm": {
     "nombre": "Tasa de Política Monetaria (TPM)",
-    "valor_actual": 4.5,
+    "valor_actual": 4.75,
     "unidad": "%",
-    "fecha_resolucion": "2026-09-08",
+    "fecha_resolucion": "2026-12-16",
     "cierre_semana_previa": 4.5,
     "fuente_oficial": "Banco Central de Chile",
     "url_fuente": "https://www.bcentral.cl/areas/politica-monetaria",
@@ -193,15 +193,19 @@
       {
         "fecha": "2026-10-14",
         "valor": 4.5
+      },
+      {
+        "fecha": "2026-12-16",
+        "valor": 4.75
       }
     ]
   },
   "ipc": {
     "nombre": "Índice de Precios al Consumidor (IPC)",
     "variacion_mensual_pct": 0.6,
-    "variacion_anual_pct": 5.0,
+    "variacion_anual_pct": 4.8,
     "variacion_anual_previa_pct": 4.5,
-    "acumulado_ano_pct": 5.2,
+    "acumulado_ano_pct": 5.0,
     "mes_referencia": "Noviembre 2026",
     "fecha_publicacion": "2026-12-07",
     "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
@@ -2277,6 +2281,10 @@
     {
       "fecha": "2026-12-15",
       "valor": 1107.33
+    },
+    {
+      "fecha": "2026-12-16",
+      "valor": 1102.58
     }
   ],
   "yuan_bcch_oficial": [
