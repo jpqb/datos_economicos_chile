@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-17T17:55:34.915903+00:00",
+    "fecha_actualizacion_utc": "2026-12-18T09:39:28.712085+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,57 +52,57 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41566.06,
+      "valor": 41574.08,
       "unidad": "CLP",
-      "var_ww": "▲ 56,11",
+      "var_ww": "▲ 56,12",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
     "dolar": {
       "nombre": "Dólar Observado",
-      "valor": 1009.79,
+      "valor": 1012.7,
       "unidad": "CLP",
-      "var_ww": "▼ 14,39",
+      "var_ww": "▼ 16,39",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "euro": {
       "nombre": "Euro Observado",
-      "valor": 1077.68,
+      "valor": 1084.96,
       "unidad": "CLP",
-      "var_ww": "▼ 35,92",
+      "var_ww": "▼ 25,89",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "yuan": {
       "nombre": "Yuan Chino",
-      "valor": 150.3,
+      "valor": 150.86,
       "unidad": "CLP",
-      "var_ww": "▼ 3,16",
+      "var_ww": "▼ 3,24",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "cobre": {
       "nombre": "Cobre (LME)",
-      "valor": 5.24,
+      "valor": 5.25,
       "unidad": "US$/lb",
-      "var_ww": "▼ 0,26",
+      "var_ww": "▼ 0,33",
       "fuente": "London Metal Exchange (LME) / Cochilco",
       "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/"
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 87.17,
+      "valor": 86.64,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 3,01",
+      "var_ww": "▲ 1,87",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 80.58,
+      "valor": 79.87,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 1,33",
+      "var_ww": "▲ 2,67",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
@@ -119,9 +119,9 @@
       "valor": 0.6,
       "unidad": "%",
       "periodo": "Noviembre 2026",
-      "acumulado_ano": 5.0,
-      "var_12m": 4.8,
-      "var_ww": "4,8% a/a",
+      "acumulado_ano": 5.2,
+      "var_12m": 5.0,
+      "var_ww": "5,0% a/a",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
     },
