@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-18T09:39:28.712085+00:00",
+    "fecha_actualizacion_utc": "2026-12-18T17:43:21.199771+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -92,17 +92,17 @@
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 86.64,
+      "valor": 88.14,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 1,87",
+      "var_ww": "▲ 3,37",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 79.87,
+      "valor": 81.14,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 2,67",
+      "var_ww": "▲ 3,94",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
