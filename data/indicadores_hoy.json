@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-19T09:15:47.539997+00:00",
+    "fecha_actualizacion_utc": "2026-12-19T17:01:02.390711+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -119,9 +119,9 @@
       "valor": 0.6,
       "unidad": "%",
       "periodo": "Noviembre 2026",
-      "acumulado_ano": 5.0,
-      "var_12m": 4.8,
-      "var_ww": "4,8% a/a",
+      "acumulado_ano": 5.2,
+      "var_12m": 5.0,
+      "var_ww": "5,0% a/a",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
     },
