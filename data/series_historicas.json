@@ -16028,6 +16028,10 @@
       {
         "fecha": "2026-12-19",
         "valor": 41582.1
+      },
+      {
+        "fecha": "2026-12-20",
+        "valor": 41590.13
       }
     ]
   },
@@ -47510,10 +47514,6 @@
     "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/",
     "serie": [
       {
-        "fecha": "2016-12-19",
-        "valor": 2.5
-      },
-      {
         "fecha": "2016-12-20",
         "valor": 2.5
       },
@@ -57610,10 +57610,6 @@
     "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
     "serie": [
       {
-        "fecha": "2016-12-19",
-        "valor": 54.92
-      },
-      {
         "fecha": "2016-12-20",
         "valor": 55.35
       },
@@ -67675,7 +67671,7 @@
       },
       {
         "fecha": "2026-12-18",
-        "valor": 90.02
+        "valor": 87.8
       }
     ]
   },
@@ -67685,10 +67681,6 @@
     "fuente_oficial": "Federal Reserve Bank of St. Louis (FRED) / EIA",
     "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO",
     "serie": [
-      {
-        "fecha": "2016-12-19",
-        "valor": 52.12
-      },
       {
         "fecha": "2016-12-20",
         "valor": 52.23
@@ -77747,7 +77739,7 @@
       },
       {
         "fecha": "2026-12-18",
-        "valor": 81.25
+        "valor": 80.69
       }
     ]
   },

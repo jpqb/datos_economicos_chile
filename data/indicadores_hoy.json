@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-19T17:01:02.390711+00:00",
+    "fecha_actualizacion_utc": "2026-12-20T09:25:51.138651+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,9 +52,9 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41582.1,
+      "valor": 41590.13,
       "unidad": "CLP",
-      "var_ww": "▲ 56,13",
+      "var_ww": "▲ 56,14",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
@@ -92,17 +92,17 @@
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 90.02,
+      "valor": 87.8,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 5,25",
+      "var_ww": "▲ 3,03",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 81.25,
+      "valor": 80.69,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 4,05",
+      "var_ww": "▲ 3,49",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
@@ -119,9 +119,9 @@
       "valor": 0.6,
       "unidad": "%",
       "periodo": "Noviembre 2026",
-      "acumulado_ano": 5.2,
-      "var_12m": 5.0,
-      "var_ww": "5,0% a/a",
+      "acumulado_ano": 5.0,
+      "var_12m": 4.8,
+      "var_ww": "4,8% a/a",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
     },
