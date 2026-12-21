@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-20T17:18:53.535175+00:00",
+    "fecha_actualizacion_utc": "2026-12-21T10:38:27.074362+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,57 +52,57 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41590.13,
+      "valor": 41598.15,
       "unidad": "CLP",
-      "var_ww": "▲ 56,14",
+      "var_ww": "▲ 56,15",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
     "dolar": {
       "nombre": "Dólar Observado",
-      "valor": 1012.7,
+      "valor": 1013.92,
       "unidad": "CLP",
-      "var_ww": "▼ 16,39",
+      "var_ww": "▼ 17,28",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "euro": {
       "nombre": "Euro Observado",
-      "valor": 1084.96,
+      "valor": 1083.48,
       "unidad": "CLP",
-      "var_ww": "▼ 18,53",
+      "var_ww": "▼ 27,85",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "yuan": {
       "nombre": "Yuan Chino",
-      "valor": 150.86,
+      "valor": 151.13,
       "unidad": "CLP",
-      "var_ww": "▼ 3,24",
+      "var_ww": "▼ 3,13",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
     "cobre": {
       "nombre": "Cobre (LME)",
-      "valor": 5.25,
+      "valor": 5.42,
       "unidad": "US$/lb",
-      "var_ww": "▼ 0,33",
+      "var_ww": "▼ 0,06",
       "fuente": "London Metal Exchange (LME) / Cochilco",
       "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/"
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 87.8,
+      "valor": 87.56,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 3,03",
+      "var_ww": "▲ 2,78",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 80.69,
+      "valor": 80.58,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 3,49",
+      "var_ww": "▲ 3,06",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
@@ -110,7 +110,7 @@
       "nombre": "Tasa de Política Monetaria",
       "valor": 4.75,
       "unidad": "%",
-      "var_ww": "▬ Estable",
+      "var_ww": "▲ 0,25",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://www.bcentral.cl/areas/politica-monetaria"
     },

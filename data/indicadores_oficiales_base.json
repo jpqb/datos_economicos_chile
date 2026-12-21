@@ -2023,6 +2023,10 @@
     {
       "fecha": "2026-12-18",
       "valor": 1012.7
+    },
+    {
+      "fecha": "2026-12-21",
+      "valor": 1013.92
     }
   ],
   "euro_bcch_oficial": [
@@ -2399,30 +2403,34 @@
     {
       "fecha": "2026-12-18",
       "valor": 150.86
+    },
+    {
+      "fecha": "2026-12-21",
+      "valor": 151.13
     }
   ],
   "cobre_cochilco": {
     "nombre": "Precio del Cobre Spot (BML - Cochilco)",
-    "valor_actual": 5.58,
-    "cierre_semana_previa": 5.59,
+    "valor_actual": 5.25,
+    "cierre_semana_previa": 5.58,
     "unidad": "US$/lb",
     "fuente_oficial": "London Metal Exchange (LME) / Cochilco",
     "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/",
     "documento_oficial": "Informe Diario La Rueda BML",
-    "fecha_actualizacion": "2026-12-14"
+    "fecha_actualizacion": "2026-12-21"
   },
   "petroleo_fred_oficial": {
-    "fecha": "2026-12-11",
+    "fecha": "2026-12-18",
     "wti": {
-      "valor": 77.2,
-      "cierre_previo": 83.15,
+      "valor": 81.25,
+      "cierre_previo": 77.2,
       "unidad": "US$/bbl",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
     "brent": {
-      "valor": 84.77,
-      "cierre_previo": 91.63,
+      "valor": 90.02,
+      "cierre_previo": 84.77,
       "unidad": "US$/bbl",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
