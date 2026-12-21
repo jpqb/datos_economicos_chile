@@ -29,6 +29,10 @@ Licencia: Datos Abiertos / Dominio Público
 """
 
 from datetime import date, datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    ZoneInfo = None  # type: ignore
 import calendar
 import html as htmllib
 import io
@@ -433,28 +437,32 @@ def obtener_serie_historica_fred(series_id: str, desde: Optional[str] = None) ->
     """
     Descarga serie spot oficial directamente desde FRED (Federal Reserve Bank of St. Louis / EIA)
     vía CSV público sin clave de API (ej. DCOILBRENTEU, DCOILWTICO).
-    Usa ventana reciente (~2 años) para respuesta ágil y sin timeouts.
+    Usa ventana reciente (~2 años) con reintento ante latencia temporal.
     """
-    cosd = desde or f"{date.today().year - 1}-01-01"
+    cosd = desde or f"{obtener_fecha_chile().year - 1}-01-01"
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={cosd}"
     logger.info(f"🌐 Conectando con FRED / EIA oficial para '{series_id}' (desde {cosd})...")
-    try:
-        r = requests.get(url, headers=CABECERAS_WEB, timeout=8)
-        r.raise_for_status()
-        registros = []
-        for linea in r.text.strip().splitlines()[1:]:
-            partes = linea.strip().split(",")
-            if len(partes) == 2 and partes[1] not in ("", "."):
-                try:
-                    registros.append({"fecha": partes[0], "valor": round(float(partes[1]), 2)})
-                except ValueError:
-                    pass
-        if registros:
-            registros.sort(key=lambda x: x["fecha"])
-            logger.info(f"✔ Serie FRED '{series_id}' extraída en vivo ({len(registros)} días, último: {registros[-1]['fecha']} = {registros[-1]['valor']})")
-            return registros
-    except Exception as e:
-        logger.warning(f"⚠️ No se pudo obtener '{series_id}' desde FRED: {e}")
+    for intento in (1,):
+        try:
+            r = requests.get(url, headers=CABECERAS_WEB, timeout=10)
+            r.raise_for_status()
+            registros = []
+            for linea in r.text.strip().splitlines()[1:]:
+                partes = linea.strip().split(",")
+                if len(partes) == 2 and partes[1] not in ("", "."):
+                    try:
+                        registros.append({"fecha": partes[0], "valor": round(float(partes[1]), 2)})
+                    except ValueError:
+                        pass
+            if registros:
+                registros.sort(key=lambda x: x["fecha"])
+                logger.info(f"✔ Serie FRED '{series_id}' extraída en vivo ({len(registros)} días, último: {registros[-1]['fecha']} = {registros[-1]['valor']})")
+                return registros
+        except Exception as e:
+            if intento == 1:
+                logger.warning(f"⚠️ Reintentando FRED '{series_id}' tras error: {e}")
+            else:
+                logger.warning(f"⚠️ No se pudo obtener '{series_id}' desde FRED: {e}")
     return []
 
 
@@ -485,18 +493,37 @@ def obtener_serie_historica_yahoo(ticker: str, rango: str = "1y") -> List[Dict[s
 # 3. LÓGICA DE FORMATEO, VENTANA DE CIERRE SEMANAL Y CONVENCIÓN DIRECCIONAL
 # ==============================================================================
 
+def obtener_fecha_chile() -> date:
+    """Retorna la fecha calendario vigente en Santiago de Chile (evita desfases UTC en GitHub Actions)."""
+    if ZoneInfo is not None:
+        try:
+            return datetime.now(ZoneInfo("America/Santiago")).date()
+        except Exception:
+            pass
+    return (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+
+
 def calcular_fechas_cierre_semanal(hoy: Optional[date] = None) -> Dict[str, date]:
     """
-    Calcula la ventana estricta de la semana cerrada (Lunes a Domingo previos)
+    Calcula la ventana estricta de la semana cerrada (Lunes a Domingo)
     y los dos viernes hábiles de referencia para el Cuadro de la Minuta Semanal:
-      - viernes_cierre: último viernes de la semana cerrada.
-      - viernes_previo: viernes de la semana inmediatamente anterior (-7 días).
+      - Lunes a Viernes (weekday 0..4): semana cerrada = semana calendario inmediatamente anterior.
+      - Sábado y Domingo (weekday 5..6): el viernes de la semana en curso ya cerró los mercados,
+        por lo que el cuadro se actualiza desde el sábado (>=48h antes de la emisión del lunes),
+        eliminando cualquier condición de carrera entre workflows de GitHub Actions.
     """
-    ref = hoy or date.today()
-    lunes_actual = ref - timedelta(days=ref.weekday())
-    lunes_previo = lunes_actual - timedelta(days=7)
-    domingo_previo = lunes_actual - timedelta(days=1)
-    viernes_cierre = lunes_actual - timedelta(days=3)
+    ref = hoy or obtener_fecha_chile()
+    if ref.weekday() >= 5:
+        # Sábado (5) o Domingo (6): la semana bursátil en curso ya cerró el viernes recién pasado
+        lunes_previo = ref - timedelta(days=ref.weekday())
+        domingo_previo = lunes_previo + timedelta(days=6)
+        viernes_cierre = lunes_previo + timedelta(days=4)
+        lunes_actual = lunes_previo + timedelta(days=7)
+    else:
+        lunes_actual = ref - timedelta(days=ref.weekday())
+        lunes_previo = lunes_actual - timedelta(days=7)
+        domingo_previo = lunes_actual - timedelta(days=1)
+        viernes_cierre = lunes_actual - timedelta(days=3)
     viernes_previo = viernes_cierre - timedelta(days=7)
     return {
         "hoy": ref,
@@ -566,6 +593,7 @@ def ejecutar_pipeline_multivariable():
     fechas_ref = calcular_fechas_cierre_semanal()
     hoy = fechas_ref["hoy"]
     ano_actual = hoy.year
+    FUENTES_OFICIALES["sii_uf"]["url"] = f"https://www.sii.cl/valores_y_fechas/uf/uf{ano_actual}.htm"
     ruta_data = obtener_ruta_datos()
     fecha_hoy = hoy.isoformat()
     hace_7_dias = (hoy - timedelta(days=7)).isoformat()
@@ -678,6 +706,10 @@ def ejecutar_pipeline_multivariable():
             des_base["valor_actual"] = v_online
             des_base["trimestre_movil"] = t_online
             des_base["fecha_publicacion"] = fecha_hoy
+            serie_des = des_base.get("serie_historica_10y", [])
+            if not serie_des or serie_des[-1]["fecha"] < fecha_hoy:
+                serie_des.append({"fecha": fecha_hoy, "valor": v_online})
+                des_base["serie_historica_10y"] = serie_des
             base_periodica["desempleo"] = des_base
             modificado_base = True
 
@@ -702,9 +734,29 @@ def ejecutar_pipeline_multivariable():
     # Diccionario maestro que acumulará todas las series históricas
     series_historicas: Dict[str, Dict[str, Any]] = {}
 
-    # --- B. Unidad de Fomento (UF) — FILTRADA ESTRICTAMENTE HASTA HOY ---
-    df_uf_raw = extraer_matriz_sii("uf", ano_actual)
-    if df_uf_raw.empty:
+    # --- B. Unidad de Fomento (UF) — FILTRADA ESTRICTAMENTE HASTA HOY (MULTI-AÑO 2026+) ---
+    frames_uf_sii = []
+    # Incluir años intermedios >= 2026 ya guardados o descargar el año anterior al cruzar de año (ej. enero 2027)
+    for y_prev in range(2026, ano_actual):
+        csv_prev = ruta_data / f"uf_serie_{y_prev}.csv"
+        if csv_prev.exists():
+            df_p = pd.read_csv(csv_prev)
+            if "valor_clp" in df_p.columns and "valor" not in df_p.columns:
+                df_p = df_p.rename(columns={"valor_clp": "valor"})
+            if not df_p.empty:
+                frames_uf_sii.append(df_p[["fecha", "valor"]])
+        if y_prev == ano_actual - 1:
+            df_sii_prev = extraer_matriz_sii("uf", y_prev)
+            if not df_sii_prev.empty:
+                frames_uf_sii.append(df_sii_prev[["fecha", "valor"]])
+
+    df_uf_ano_actual = extraer_matriz_sii("uf", ano_actual)
+    if not df_uf_ano_actual.empty:
+        frames_uf_sii.append(df_uf_ano_actual[["fecha", "valor"]])
+
+    if frames_uf_sii:
+        df_uf_raw = pd.concat(frames_uf_sii, ignore_index=True).drop_duplicates("fecha", keep="last").sort_values("fecha").reset_index(drop=True)
+    else:
         archivo_uf_csv = ruta_data / "uf_ultimo_ano.csv"
         df_uf_raw = pd.read_csv(archivo_uf_csv)
         if "valor_clp" in df_uf_raw.columns and "valor" not in df_uf_raw.columns:
@@ -717,8 +769,10 @@ def ejecutar_pipeline_multivariable():
     df_uf_prev = df_uf[df_uf["fecha"] <= hace_7_dias]
     uf_prev = float(df_uf_prev.iloc[-1]["valor"]) if not df_uf_prev.empty else uf_actual
 
-    # Exportar serie limpia de UF del año sin proyecciones
-    df_uf_export = df_uf.rename(columns={"valor": "valor_clp"}).copy()
+    # Exportar serie limpia de UF del año en curso sin proyecciones
+    df_uf_export = df_uf[df_uf["fecha"].str.startswith(f"{ano_actual}-")].rename(columns={"valor": "valor_clp"}).copy()
+    if df_uf_export.empty:
+        df_uf_export = df_uf.rename(columns={"valor": "valor_clp"}).copy()
     df_uf_export["ano"] = ano_actual
     df_uf_export["fuente"] = FUENTES_OFICIALES["sii_uf"]["nombre"]
     df_uf_export["variacion_diaria_clp"] = df_uf_export["valor_clp"].diff().round(2)
@@ -761,8 +815,16 @@ def ejecutar_pipeline_multivariable():
         "serie": serie_uf_10y
     }
 
-    # --- C. Dólar Observado (USD/CLP) — OFICIAL BANCO CENTRAL / SII ---
-    df_dolar_sii = extraer_matriz_sii("dolar", ano_actual)
+    # --- C. Dólar Observado (USD/CLP) — OFICIAL BANCO CENTRAL / SII (MULTI-AÑO 2026+) ---
+    frames_dolar_sii = []
+    if ano_actual > 2026 and hoy.month == 1:
+        df_dolar_prev_ano = extraer_matriz_sii("dolar", ano_actual - 1)
+        if not df_dolar_prev_ano.empty:
+            frames_dolar_sii.append(df_dolar_prev_ano)
+    df_dolar_ano = extraer_matriz_sii("dolar", ano_actual)
+    if not df_dolar_ano.empty:
+        frames_dolar_sii.append(df_dolar_ano)
+    df_dolar_sii = pd.concat(frames_dolar_sii, ignore_index=True) if frames_dolar_sii else pd.DataFrame()
     puntos_bcch_oficial = base_periodica.get("dolar_bcch_oficial", [])
     df_bcch = pd.DataFrame(puntos_bcch_oficial) if puntos_bcch_oficial else pd.DataFrame(columns=["fecha", "valor"])
 
@@ -774,7 +836,7 @@ def ejecutar_pipeline_multivariable():
         df_dolar_2026 = pd.DataFrame(hist_dolar_mercado)
 
     dolar_bcch_live = fx_bcch_online.get("dolar")
-    if dolar_bcch_live is not None:
+    if dolar_bcch_live is not None and hoy.weekday() < 5:
         df_dolar_2026 = pd.concat([df_dolar_2026, pd.DataFrame([{"fecha": fecha_hoy, "valor": round(dolar_bcch_live, 2)}])], ignore_index=True)
 
     df_dolar_2026 = df_dolar_2026[df_dolar_2026["fecha"] <= fecha_hoy].drop_duplicates("fecha", keep="last").sort_values("fecha").reset_index(drop=True)
@@ -808,7 +870,7 @@ def ejecutar_pipeline_multivariable():
 
     eur_bcch_live = fx_bcch_online.get("euro")
     frames_eur = [df for df in [df_eur_base, df_euro_hist_bcch, df_eur_live] if not df.empty]
-    if eur_bcch_live is not None:
+    if eur_bcch_live is not None and hoy.weekday() < 5:
         frames_eur.append(pd.DataFrame([{"fecha": fecha_hoy, "valor": round(eur_bcch_live, 2)}]))
 
     df_eur_10y = pd.concat(frames_eur, ignore_index=True) if frames_eur else pd.DataFrame(columns=["fecha", "valor"])
@@ -845,7 +907,7 @@ def ejecutar_pipeline_multivariable():
 
     yuan_bcch_live = fx_bcch_online.get("yuan")
     frames_yuan = [df for df in [df_yuan_base, df_yuan_bcch] if not df.empty]
-    if yuan_bcch_live is not None:
+    if yuan_bcch_live is not None and hoy.weekday() < 5:
         frames_yuan.append(pd.DataFrame([{"fecha": fecha_hoy, "valor": round(yuan_bcch_live, 2)}]))
 
     df_yuan_10y = pd.concat(frames_yuan, ignore_index=True) if frames_yuan else pd.DataFrame(columns=["fecha", "valor"])
@@ -1052,13 +1114,13 @@ def ejecutar_pipeline_multivariable():
         if r["fecha"] > "2026-10-01" and mapa_euro.get(r["fecha"]) != val_r:
             mapa_euro[r["fecha"]] = val_r
             modificado_base = True
-    if eur_bcch_live is not None and mapa_euro.get(fecha_hoy) != round(eur_bcch_live, 2):
+    if eur_bcch_live is not None and hoy.weekday() < 5 and mapa_euro.get(fecha_hoy) != round(eur_bcch_live, 2):
         mapa_euro[fecha_hoy] = round(eur_bcch_live, 2)
         modificado_base = True
     base_periodica["euro_bcch_oficial"] = [{"fecha": k, "valor": v} for k, v in sorted(mapa_euro.items())]
 
-    # Auto-persistir Yuan oficial SOLO cuando BCCh devolvió el dato en vivo (NUNCA persistir fallback)
-    if yuan_bcch_live is not None:
+    # Auto-persistir Yuan oficial SOLO en días hábiles cuando BCCh devolvió el dato en vivo (NUNCA persistir fallback)
+    if yuan_bcch_live is not None and hoy.weekday() < 5:
         base_yuan = base_periodica.setdefault("yuan_bcch_oficial", [])
         mapa_yuan = {p["fecha"]: p["valor"] for p in base_yuan}
         val_y = round(yuan_bcch_live, 2)
@@ -1075,41 +1137,49 @@ def ejecutar_pipeline_multivariable():
     # ==============================================================================
     # 6. GENERAR CUADRO OFICIAL PARA MINUTA SEMANAL (CIERRE ESTRICTO VIERNES vs VIERNES)
     # ==============================================================================
-    dolar_m, _ = obtener_cierre_hasta_fecha(serie_dolar_10y, viernes_cierre_iso, dolar_actual)
-    dolar_m_prev, _ = obtener_cierre_hasta_fecha(serie_dolar_10y, viernes_previo_iso, dolar_m)
+    def _pct_ww(act: Optional[float], prev: Optional[float]) -> Optional[float]:
+        if act is None or prev is None or prev == 0:
+            return None
+        return round(((act - prev) / prev) * 100.0, 2)
 
-    eur_m, _ = obtener_cierre_hasta_fecha(serie_eur_10y, viernes_cierre_iso, eur_actual)
-    eur_m_prev, _ = obtener_cierre_hasta_fecha(serie_eur_10y, viernes_previo_iso, eur_m)
+    dolar_m, dolar_f = obtener_cierre_hasta_fecha(serie_dolar_10y, viernes_cierre_iso, dolar_actual)
+    dolar_m_prev, dolar_f_prev = obtener_cierre_hasta_fecha(serie_dolar_10y, viernes_previo_iso, dolar_m)
 
-    cny_m, _ = obtener_cierre_hasta_fecha(serie_yuan_10y, viernes_cierre_iso, cny_actual)
-    cny_m_prev, _ = obtener_cierre_hasta_fecha(serie_yuan_10y, viernes_previo_iso, cny_m)
+    eur_m, eur_f = obtener_cierre_hasta_fecha(serie_eur_10y, viernes_cierre_iso, eur_actual)
+    eur_m_prev, eur_f_prev = obtener_cierre_hasta_fecha(serie_eur_10y, viernes_previo_iso, eur_m)
 
-    uf_m, _ = obtener_cierre_hasta_fecha(serie_uf_10y, viernes_cierre_iso, uf_actual)
-    uf_m_prev, _ = obtener_cierre_hasta_fecha(serie_uf_10y, viernes_previo_iso, uf_m)
+    cny_m, cny_f = obtener_cierre_hasta_fecha(serie_yuan_10y, viernes_cierre_iso, cny_actual)
+    cny_m_prev, cny_f_prev = obtener_cierre_hasta_fecha(serie_yuan_10y, viernes_previo_iso, cny_m)
 
-    cobre_m, _ = obtener_cierre_hasta_fecha(serie_cobre, viernes_cierre_iso, cobre_actual)
-    cobre_m_prev, _ = obtener_cierre_hasta_fecha(serie_cobre, viernes_previo_iso, cobre_m)
+    uf_m, uf_f = obtener_cierre_hasta_fecha(serie_uf_10y, viernes_cierre_iso, uf_actual)
+    uf_m_prev, uf_f_prev = obtener_cierre_hasta_fecha(serie_uf_10y, viernes_previo_iso, uf_m)
 
-    brent_m, _ = obtener_cierre_hasta_fecha(serie_brent, viernes_cierre_iso, brent_actual)
-    brent_m_prev, _ = obtener_cierre_hasta_fecha(serie_brent, viernes_previo_iso, brent_m)
+    cobre_m, cobre_f = obtener_cierre_hasta_fecha(serie_cobre, viernes_cierre_iso, cobre_actual)
+    cobre_m_prev, cobre_f_prev = obtener_cierre_hasta_fecha(serie_cobre, viernes_previo_iso, cobre_m)
 
-    wti_m, _ = obtener_cierre_hasta_fecha(serie_wti, viernes_cierre_iso, wti_actual)
-    wti_m_prev, _ = obtener_cierre_hasta_fecha(serie_wti, viernes_previo_iso, wti_m)
+    brent_m, brent_f = obtener_cierre_hasta_fecha(serie_brent, viernes_cierre_iso, brent_actual)
+    brent_m_prev, brent_f_prev = obtener_cierre_hasta_fecha(serie_brent, viernes_previo_iso, brent_m)
+
+    wti_m, wti_f = obtener_cierre_hasta_fecha(serie_wti, viernes_cierre_iso, wti_actual)
+    wti_m_prev, wti_f_prev = obtener_cierre_hasta_fecha(serie_wti, viernes_previo_iso, wti_m)
 
     tpm_serie_eval = serie_tpm_bcch if serie_tpm_bcch else serie_tpm_10y
-    tpm_m, _ = obtener_cierre_hasta_fecha(tpm_serie_eval, viernes_cierre_iso, float(tpm_info["valor_actual"]))
-    tpm_m_prev, _ = obtener_cierre_hasta_fecha(tpm_serie_eval, viernes_previo_iso, tpm_m)
+    tpm_m, tpm_f = obtener_cierre_hasta_fecha(tpm_serie_eval, viernes_cierre_iso, float(tpm_info["valor_actual"]))
+    tpm_m_prev, tpm_f_prev = obtener_cierre_hasta_fecha(tpm_serie_eval, viernes_previo_iso, tpm_m)
     tpm_var_str = formatear_variacion_semanal(tpm_m, tpm_m_prev)
-    if tpm_var_str == "▬ Estable":
-        lectura_tpm = f"Tasa de Política Monetaria vigente en {formatear_numero_cl(tpm_m, 1)}% según registros oficiales del Banco Central de Chile."
+    tpm_m_str = formatear_numero_cl(tpm_m, 2)
+    tpm_nueva_pub = (tpm_var_str != "▬ Estable")
+    if not tpm_nueva_pub:
+        lectura_tpm = f"Tasa de Política Monetaria vigente en {tpm_m_str}% según registros oficiales del Banco Central de Chile."
     else:
-        lectura_tpm = f"El Banco Central ajustó la Tasa de Política Monetaria a {formatear_numero_cl(tpm_m, 1)}% ({tpm_var_str} pp vs. semana previa)."
+        lectura_tpm = f"El Banco Central ajustó la Tasa de Política Monetaria a {tpm_m_str}% ({tpm_var_str} pp vs. semana previa)."
 
     # Variación IPC: solo distinta de '▬ Estable' si hubo nueva publicación oficial dentro de la semana cerrada
     ipc_fecha_pub = str(ipc_info.get("fecha_publicacion", ""))
     ipc_var_aa = float(ipc_info["variacion_anual_pct"])
     ipc_var_mm = float(ipc_info["variacion_mensual_pct"])
-    if lunes_previo_iso <= ipc_fecha_pub <= domingo_previo_iso and ipc_var_aa_prev is not None:
+    ipc_nueva_pub = bool(lunes_previo_iso <= ipc_fecha_pub <= domingo_previo_iso)
+    if ipc_nueva_pub and ipc_var_aa_prev is not None:
         diff_aa = round(ipc_var_aa - ipc_var_aa_prev, 1)
         if abs(diff_aa) >= 0.1:
             signo_ipc = "▲" if diff_aa > 0 else "▼"
@@ -1119,83 +1189,156 @@ def ejecutar_pipeline_multivariable():
     else:
         ipc_var_ww_str = "▬ Estable"
 
+    des_fecha_pub = str(desempleo_info.get("fecha_publicacion", ""))
+    des_nueva_pub = bool(lunes_previo_iso <= des_fecha_pub <= domingo_previo_iso)
+
     indicadores_minuta = [
         {
+            "clave": "tpm",
             "variable": "TPM (Banco Central de Chile) (%)",
-            "cierre_semanal": formatear_numero_cl(tpm_m, 1),
+            "cierre_semanal": tpm_m_str,
             "variacion_ww": tpm_var_str,
+            "valor_cierre": tpm_m,
+            "fecha_cierre": tpm_f or viernes_cierre_iso,
+            "valor_previo": tpm_m_prev,
+            "fecha_previa": tpm_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(tpm_m, tpm_m_prev),
+            "nueva_publicacion": tpm_nueva_pub,
             "fuente_oficial": tpm_info["fuente_oficial"],
             "url_fuente_oficial": tpm_info["url_fuente"],
             "lectura_analitica": lectura_tpm
         },
         {
+            "clave": "dolar",
             "variable": "Dólar Observado (USD/CLP) ($ CLP)",
             "cierre_semanal": formatear_numero_cl(dolar_m, 2),
             "variacion_ww": formatear_variacion_semanal(dolar_m, dolar_m_prev),
+            "valor_cierre": dolar_m,
+            "fecha_cierre": dolar_f or viernes_cierre_iso,
+            "valor_previo": dolar_m_prev,
+            "fecha_previa": dolar_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(dolar_m, dolar_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["bcentral_dolar"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["bcentral_dolar"]["url"],
             "lectura_analitica": f"Cierre oficial del viernes {viernes_cierre_iso} influenciado por condiciones externas y diferenciales de tasas."
         },
         {
+            "clave": "euro",
             "variable": "Euro Observado (EUR/CLP) ($ CLP)",
             "cierre_semanal": formatear_numero_cl(eur_m, 2),
             "variacion_ww": formatear_variacion_semanal(eur_m, eur_m_prev),
+            "valor_cierre": eur_m,
+            "fecha_cierre": eur_f or viernes_cierre_iso,
+            "valor_previo": eur_m_prev,
+            "fecha_previa": eur_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(eur_m, eur_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["bcentral_fx"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["bcentral_fx"]["url"],
             "lectura_analitica": f"Paridad cambiaria oficial del viernes {viernes_cierre_iso} fijada por el Banco Central según arbitraje EUR/USD."
         },
         {
+            "clave": "yuan",
             "variable": "Yuan Chino (CNY/CLP) ($ CLP)",
             "cierre_semanal": formatear_numero_cl(cny_m, 2),
             "variacion_ww": formatear_variacion_semanal(cny_m, cny_m_prev),
+            "valor_cierre": cny_m,
+            "fecha_cierre": cny_f or viernes_cierre_iso,
+            "valor_previo": cny_m_prev,
+            "fecha_previa": cny_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(cny_m, cny_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["bcentral_fx"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["bcentral_fx"]["url"],
             "lectura_analitica": f"Tipo de cambio nominal CNY/CLP al cierre del viernes {viernes_cierre_iso} conforme a paridad USD/CNY y BCCh."
         },
         {
+            "clave": "uf",
             "variable": "Unidad de Fomento (UF) ($ CLP)",
             "cierre_semanal": formatear_numero_cl(uf_m, 2),
             "variacion_ww": formatear_variacion_semanal(uf_m, uf_m_prev),
+            "valor_cierre": uf_m,
+            "fecha_cierre": uf_f or viernes_cierre_iso,
+            "valor_previo": uf_m_prev,
+            "fecha_previa": uf_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(uf_m, uf_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["sii_uf"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["sii_uf"]["url"],
             "lectura_analitica": f"Valor oficial al viernes {viernes_cierre_iso}; mantiene reajuste diario legal conforme a la variación del IPC."
         },
         {
+            "clave": "cobre",
             "variable": "Cobre (LME / Cochilco) (US$/lb)",
             "cierre_semanal": formatear_numero_cl(cobre_m, 2),
             "variacion_ww": formatear_variacion_semanal(cobre_m, cobre_m_prev),
+            "valor_cierre": cobre_m,
+            "fecha_cierre": cobre_f or viernes_cierre_iso,
+            "valor_previo": cobre_m_prev,
+            "fecha_previa": cobre_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(cobre_m, cobre_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["cochilco"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["cochilco"]["url"],
             "lectura_analitica": f"Precio spot oficial de liquidación en Londres al cierre del viernes {viernes_cierre_iso} (BCCh / Cochilco)."
         },
         {
+            "clave": "brent",
             "variable": "Petróleo Brent (US$/bbl)",
             "cierre_semanal": formatear_numero_cl(brent_m, 2),
             "variacion_ww": formatear_variacion_semanal(brent_m, brent_m_prev),
+            "valor_cierre": brent_m,
+            "fecha_cierre": brent_f or viernes_cierre_iso,
+            "valor_previo": brent_m_prev,
+            "fecha_previa": brent_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(brent_m, brent_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["fred_brent"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["fred_brent"]["url"],
             "lectura_analitica": f"Cotización de cierre al viernes {viernes_cierre_iso} sujeta a oferta global y prima de riesgo geopolítico."
         },
         {
+            "clave": "wti",
             "variable": "Petróleo WTI (US$/bbl)",
             "cierre_semanal": formatear_numero_cl(wti_m, 2),
             "variacion_ww": formatear_variacion_semanal(wti_m, wti_m_prev),
+            "valor_cierre": wti_m,
+            "fecha_cierre": wti_f or viernes_cierre_iso,
+            "valor_previo": wti_m_prev,
+            "fecha_previa": wti_f_prev or viernes_previo_iso,
+            "variacion_pct": _pct_ww(wti_m, wti_m_prev),
+            "nueva_publicacion": True,
             "fuente_oficial": FUENTES_OFICIALES["fred_wti"]["nombre"],
             "url_fuente_oficial": FUENTES_OFICIALES["fred_wti"]["url"],
             "lectura_analitica": f"Referencia estadounidense al cierre del viernes {viernes_cierre_iso} condicionada por inventarios y demanda global."
         },
         {
+            "clave": "ipc",
             "variable": "Inflación IPC (último registro oficial INE) (Var. % m/m y a/a)",
             "cierre_semanal": f"{formatear_numero_cl(ipc_var_mm, 1)}% m/m; {formatear_numero_cl(ipc_var_aa, 1)}% a/a",
             "variacion_ww": ipc_var_ww_str,
+            "valor_cierre": ipc_var_aa,
+            "fecha_cierre": ipc_fecha_pub or viernes_cierre_iso,
+            "valor_previo": ipc_var_aa_prev,
+            "fecha_previa": None,
+            "variacion_pct": None,
+            "nueva_publicacion": ipc_nueva_pub,
             "fuente_oficial": ipc_info["fuente_oficial"],
             "url_fuente_oficial": ipc_info["url_fuente"],
             "lectura_analitica": f"IPC de {ipc_info.get('mes_referencia', 'último mes')} con {formatear_numero_cl(ipc_var_mm, 1)}% mensual, {formatear_numero_cl(ipc_var_aa, 1)}% a doce meses y {formatear_numero_cl(float(ipc_info.get('acumulado_ano_pct', ipc_var_aa)), 1)}% acumulado en el año."
         },
         {
+            "clave": "desempleo",
             "variable": "Tasa de Desocupación Nacional (último registro oficial ENE - INE) (%)",
             "cierre_semanal": formatear_numero_cl(desempleo_info["valor_actual"], 1),
             "variacion_ww": "▬ Estable",
+            "valor_cierre": float(desempleo_info["valor_actual"]),
+            "fecha_cierre": des_fecha_pub or viernes_cierre_iso,
+            "valor_previo": float(desempleo_info["valor_actual"]),
+            "fecha_previa": None,
+            "variacion_pct": 0.0,
+            "nueva_publicacion": des_nueva_pub,
             "fuente_oficial": desempleo_info["fuente_oficial"],
             "url_fuente_oficial": desempleo_info["url_fuente"],
             "lectura_analitica": f"Desocupación situada en {formatear_numero_cl(float(desempleo_info['valor_actual']), 1)}% en el trimestre móvil {desempleo_info.get('trimestre_movil', '')}."

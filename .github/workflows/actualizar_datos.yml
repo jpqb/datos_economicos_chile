@@ -2,10 +2,10 @@ name: "🇨🇱 Actualización Diaria de Datos Económicos de Chile"
 
 on:
   schedule:
-    # 03:15 UTC = 00:15 hora de Chile continental (captura del cambio de día)
-    - cron: '15 3 * * *'
-    # 12:15 UTC = 09:15 hora de Chile continental (segunda pasada matutina por publicaciones de IPC/UF)
-    - cron: '15 12 * * *'
+    # 04:37 UTC = 01:37 hora de Chile continental (minuto atípico para evitar colas :00/:15)
+    - cron: '37 4 * * *'
+    # 12:43 UTC = 09:43 hora de Chile continental (segunda pasada matutina por publicaciones de IPC/UF)
+    - cron: '43 12 * * *'
   workflow_dispatch: # Permite ejecutar manualmente el flujo desde la pestaña 'Actions' de GitHub
 
 permissions:
