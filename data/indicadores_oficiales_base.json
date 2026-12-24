@@ -203,9 +203,9 @@
   "ipc": {
     "nombre": "Índice de Precios al Consumidor (IPC)",
     "variacion_mensual_pct": 0.6,
-    "variacion_anual_pct": 5.0,
+    "variacion_anual_pct": 4.8,
     "variacion_anual_previa_pct": 4.5,
-    "acumulado_ano_pct": 5.2,
+    "acumulado_ano_pct": 5.0,
     "mes_referencia": "Noviembre 2026",
     "fecha_publicacion": "2026-12-07",
     "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
@@ -2035,6 +2035,10 @@
     {
       "fecha": "2026-12-23",
       "valor": 1010.87
+    },
+    {
+      "fecha": "2026-12-24",
+      "valor": 1017.05
     }
   ],
   "euro_bcch_oficial": [
@@ -2329,6 +2333,10 @@
     {
       "fecha": "2026-12-23",
       "valor": 1081.49
+    },
+    {
+      "fecha": "2026-12-24",
+      "valor": 1085.55
     }
   ],
   "yuan_bcch_oficial": [
@@ -2431,6 +2439,10 @@
     {
       "fecha": "2026-12-23",
       "valor": 150.63
+    },
+    {
+      "fecha": "2026-12-24",
+      "valor": 151.56
     }
   ],
   "cobre_cochilco": {
