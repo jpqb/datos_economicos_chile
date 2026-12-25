@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-24T19:15:02.242959+00:00",
+    "fecha_actualizacion_utc": "2026-12-25T11:47:09.286173+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,9 +52,9 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41622.24,
+      "valor": 41630.28,
       "unidad": "CLP",
-      "var_ww": "▲ 56,18",
+      "var_ww": "▲ 56,20",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
@@ -62,7 +62,7 @@
       "nombre": "Dólar Observado",
       "valor": 1017.05,
       "unidad": "CLP",
-      "var_ww": "▲ 7,26",
+      "var_ww": "▲ 4,35",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
@@ -70,7 +70,7 @@
       "nombre": "Euro Observado",
       "valor": 1085.55,
       "unidad": "CLP",
-      "var_ww": "▲ 7,87",
+      "var_ww": "▲ 0,59",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
@@ -78,7 +78,7 @@
       "nombre": "Yuan Chino",
       "valor": 151.56,
       "unidad": "CLP",
-      "var_ww": "▲ 1,26",
+      "var_ww": "▲ 0,70",
       "fuente": "Banco Central de Chile (BDE)",
       "url_fuente": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx"
     },
@@ -86,15 +86,15 @@
       "nombre": "Cobre (LME)",
       "valor": 5.39,
       "unidad": "US$/lb",
-      "var_ww": "▲ 0,15",
+      "var_ww": "▲ 0,14",
       "fuente": "London Metal Exchange (LME) / Cochilco",
       "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/"
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 88.22,
+      "valor": 90.8,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 1,44",
+      "var_ww": "▲ 0,78",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
@@ -102,7 +102,7 @@
       "nombre": "Petróleo WTI",
       "valor": 80.93,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 0,58",
+      "var_ww": "▼ 0,32",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
