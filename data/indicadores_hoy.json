@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-25T19:00:17.105085+00:00",
+    "fecha_actualizacion_utc": "2026-12-26T11:15:46.170362+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,9 +52,9 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41630.28,
+      "valor": 41638.31,
       "unidad": "CLP",
-      "var_ww": "▲ 56,20",
+      "var_ww": "▲ 56,21",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
@@ -110,7 +110,7 @@
       "nombre": "Tasa de Política Monetaria",
       "valor": 4.75,
       "unidad": "%",
-      "var_ww": "▲ 0,25",
+      "var_ww": "▬ Estable",
       "fuente": "Banco Central de Chile",
       "url_fuente": "https://www.bcentral.cl/areas/politica-monetaria"
     },
