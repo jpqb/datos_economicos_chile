@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-26T17:51:33.081738+00:00",
+    "fecha_actualizacion_utc": "2026-12-27T11:26:29.628871+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,9 +52,9 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41638.31,
+      "valor": 41646.35,
       "unidad": "CLP",
-      "var_ww": "▲ 56,21",
+      "var_ww": "▲ 56,22",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm"
     },
@@ -92,17 +92,17 @@
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 90.8,
+      "valor": 87.94,
       "unidad": "US$/bbl",
-      "var_ww": "▲ 0,78",
+      "var_ww": "▼ 2,08",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 80.93,
+      "valor": 80.63,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 0,32",
+      "var_ww": "▼ 0,62",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
