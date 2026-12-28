@@ -2039,6 +2039,10 @@
     {
       "fecha": "2026-12-24",
       "valor": 1017.05
+    },
+    {
+      "fecha": "2026-12-28",
+      "valor": 1015.18
     }
   ],
   "euro_bcch_oficial": [
@@ -2447,6 +2451,10 @@
     {
       "fecha": "2026-12-24",
       "valor": 151.56
+    },
+    {
+      "fecha": "2026-12-28",
+      "valor": 151.96
     }
   ],
   "cobre_cochilco": {
@@ -2462,14 +2470,14 @@
   "petroleo_fred_oficial": {
     "fecha": "2026-12-24",
     "wti": {
-      "valor": 80.63,
+      "valor": 80.93,
       "cierre_previo": 81.25,
       "unidad": "US$/bbl",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
     "brent": {
-      "valor": 87.94,
+      "valor": 90.8,
       "cierre_previo": 90.02,
       "unidad": "US$/bbl",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
