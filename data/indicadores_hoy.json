@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-29T13:01:20.342711+00:00",
+    "fecha_actualizacion_utc": "2026-12-29T20:29:01.452967+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -92,17 +92,17 @@
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 87.97,
+      "valor": 86.97,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 5,93",
+      "var_ww": "▼ 6,93",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 79.84,
+      "valor": 78.79,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 4,50",
+      "var_ww": "▼ 5,55",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
@@ -119,9 +119,9 @@
       "valor": 0.6,
       "unidad": "%",
       "periodo": "Noviembre 2026",
-      "acumulado_ano": 5.0,
-      "var_12m": 4.8,
-      "var_ww": "4,8% a/a",
+      "acumulado_ano": 5.2,
+      "var_12m": 5.0,
+      "var_ww": "5,0% a/a",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
     },

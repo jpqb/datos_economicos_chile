@@ -133,9 +133,9 @@
     {
       "clave": "ipc",
       "variable": "Inflación IPC (último registro oficial INE) (Var. % m/m y a/a)",
-      "cierre_semanal": "0,6% m/m; 4,8% a/a",
+      "cierre_semanal": "0,6% m/m; 5,0% a/a",
       "variacion_ww": "▬ Estable",
-      "valor_cierre": 4.8,
+      "valor_cierre": 5.0,
       "fecha_cierre": "2026-12-07",
       "valor_previo": 4.5,
       "fecha_previa": null,
@@ -143,7 +143,7 @@
       "nueva_publicacion": false,
       "fuente_oficial": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente_oficial": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
-      "lectura_analitica": "IPC de Noviembre 2026 con 0,6% mensual, 4,8% a doce meses y 5,0% acumulado en el año."
+      "lectura_analitica": "IPC de Noviembre 2026 con 0,6% mensual, 5,0% a doce meses y 5,2% acumulado en el año."
     },
     {
       "clave": "desempleo",
