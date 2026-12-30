@@ -2487,13 +2487,13 @@
   ],
   "cobre_cochilco": {
     "nombre": "Precio del Cobre Spot (BML - Cochilco)",
-    "valor_actual": 5.39,
-    "cierre_semana_previa": 5.25,
+    "valor_actual": 5.46,
+    "cierre_semana_previa": 5.38,
     "unidad": "US$/lb",
     "fuente_oficial": "London Metal Exchange (LME) / Cochilco",
     "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/",
     "documento_oficial": "Informe Diario La Rueda BML",
-    "fecha_actualizacion": "2026-12-26"
+    "fecha_actualizacion": "2026-12-30"
   },
   "petroleo_fred_oficial": {
     "fecha": "2026-12-24",

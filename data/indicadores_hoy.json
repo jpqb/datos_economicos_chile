@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2026-12-30T12:14:52.089819+00:00",
+    "fecha_actualizacion_utc": "2026-12-30T19:54:32.713695+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -84,25 +84,25 @@
     },
     "cobre": {
       "nombre": "Cobre (LME)",
-      "valor": 5.45,
+      "valor": 5.49,
       "unidad": "US$/lb",
-      "var_ww": "▲ 0,03",
+      "var_ww": "▲ 0,08",
       "fuente": "London Metal Exchange (LME) / Cochilco",
       "url_fuente": "https://www.cochilco.cl/web/la-rueda-diaria/"
     },
     "petroleo_brent": {
       "nombre": "Petróleo Brent",
-      "valor": 85.01,
+      "valor": 84.61,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 5,64",
+      "var_ww": "▼ 6,04",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
     },
     "petroleo_wti": {
       "nombre": "Petróleo WTI",
-      "valor": 77.04,
+      "valor": 76.63,
       "unidad": "US$/bbl",
-      "var_ww": "▼ 4,25",
+      "var_ww": "▼ 4,66",
       "fuente": "Federal Reserve Bank of St. Louis (FRED) / EIA",
       "url_fuente": "https://fred.stlouisfed.org/series/DCOILWTICO"
     },
