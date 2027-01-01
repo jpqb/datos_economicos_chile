@@ -3,7 +3,7 @@
     "nombre": "Unidad de Fomento (UF)",
     "unidad": "CLP",
     "fuente_oficial": "Servicio de Impuestos Internos (SII)",
-    "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
+    "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2027.htm",
     "serie": [
       {
         "fecha": "2016-01-01",
@@ -16076,6 +16076,10 @@
       {
         "fecha": "2026-12-31",
         "valor": 41678.5
+      },
+      {
+        "fecha": "2027-01-01",
+        "valor": 41686.55
       }
     ]
   },
@@ -36410,10 +36414,6 @@
         "valor": 1043.28
       },
       {
-        "fecha": "2026-01-04",
-        "valor": 1087.41
-      },
-      {
         "fecha": "2026-01-05",
         "valor": 1041.72
       },
@@ -37515,7 +37515,7 @@
       },
       {
         "fecha": "2026-12-31",
-        "valor": 1083.51
+        "valor": 1054.46
       }
     ]
   },
@@ -56538,10 +56538,6 @@
         "valor": 5.64
       },
       {
-        "fecha": "2026-01-04",
-        "valor": 5.39
-      },
-      {
         "fecha": "2026-01-05",
         "valor": 5.92
       },
@@ -57539,7 +57535,7 @@
       },
       {
         "fecha": "2026-12-31",
-        "valor": 6.04
+        "valor": 5.98
       }
     ]
   },
@@ -67611,7 +67607,7 @@
       },
       {
         "fecha": "2026-12-31",
-        "valor": 90.25
+        "valor": 90.33
       }
     ]
   },
@@ -77679,7 +77675,7 @@
       },
       {
         "fecha": "2026-12-31",
-        "valor": 80.98
+        "valor": 80.87
       }
     ]
   },

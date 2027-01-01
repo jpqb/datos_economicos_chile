@@ -3,15 +3,15 @@
     "unidad": "Unidad de Fomento (UF)",
     "moneda": "CLP (Pesos Chilenos)",
     "fuente_oficial": "Servicio de Impuestos Internos (SII)",
-    "url_fuente_oficial": "https://www.sii.cl/valores_y_fechas/uf/uf2026.htm",
+    "url_fuente_oficial": "https://www.sii.cl/valores_y_fechas/uf/uf2027.htm",
     "licencia": "Datos Públicos Abiertos",
-    "fecha_extraccion_utc": "2026-12-31T20:13:20.645308+00:00",
+    "fecha_extraccion_utc": "2027-01-01T13:09:49.915736+00:00",
     "nota": "Valores oficiales consolidados sin proyecciones."
   },
   "hoy": {
-    "fecha": "2026-12-31",
-    "valor_clp": 41678.5,
-    "variacion_diaria_clp": 8.04,
+    "fecha": "2027-01-01",
+    "valor_clp": 41686.55,
+    "variacion_diaria_clp": 8.05,
     "variacion_diaria_pct": 0.0193
   }
 }
