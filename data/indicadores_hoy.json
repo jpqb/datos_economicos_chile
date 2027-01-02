@@ -1,6 +1,6 @@
 {
   "metadatos": {
-    "fecha_actualizacion_utc": "2027-01-01T20:29:46.010442+00:00",
+    "fecha_actualizacion_utc": "2027-01-02T11:45:22.039110+00:00",
     "estado": "Operativo (Alta Disponibilidad)",
     "fuentes_oficiales": {
       "sii_uf": {
@@ -52,9 +52,9 @@
   "indicadores": {
     "uf": {
       "nombre": "Unidad de Fomento",
-      "valor": 41686.55,
+      "valor": 41694.59,
       "unidad": "CLP",
-      "var_ww": "▲ 56,27",
+      "var_ww": "▲ 56,28",
       "fuente": "Servicio de Impuestos Internos (SII)",
       "url_fuente": "https://www.sii.cl/valores_y_fechas/uf/uf2027.htm"
     },
@@ -119,9 +119,9 @@
       "valor": 0.6,
       "unidad": "%",
       "periodo": "Noviembre 2026",
-      "acumulado_ano": 5.0,
-      "var_12m": 4.8,
-      "var_ww": "4,8% a/a",
+      "acumulado_ano": 5.2,
+      "var_12m": 5.0,
+      "var_ww": "5,0% a/a",
       "fuente": "Instituto Nacional de Estadísticas (INE)",
       "url_fuente": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor"
     },

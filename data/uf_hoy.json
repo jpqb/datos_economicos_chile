@@ -5,13 +5,13 @@
     "fuente_oficial": "Servicio de Impuestos Internos (SII)",
     "url_fuente_oficial": "https://www.sii.cl/valores_y_fechas/uf/uf2027.htm",
     "licencia": "Datos Públicos Abiertos",
-    "fecha_extraccion_utc": "2027-01-01T20:29:22.634926+00:00",
+    "fecha_extraccion_utc": "2027-01-02T11:44:59.200393+00:00",
     "nota": "Valores oficiales consolidados sin proyecciones."
   },
   "hoy": {
-    "fecha": "2027-01-01",
-    "valor_clp": 41686.55,
-    "variacion_diaria_clp": 8.05,
+    "fecha": "2027-01-02",
+    "valor_clp": 41694.59,
+    "variacion_diaria_clp": 8.04,
     "variacion_diaria_pct": 0.0193
   }
 }
